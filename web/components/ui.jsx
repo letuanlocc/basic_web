@@ -1,9 +1,10 @@
+import { emptyPanel } from '@/lib/layout-classes';
 // Các mảnh giao diện nhỏ dùng lại ở nhiều trang (class lấy từ style.css).
 export const Badge = ({ kind = '', children }) => <span className={('badge ' + kind).trim()}>{children}</span>;
 
 export function Empty({ title, sub }) {
   return (
-    <div className="empty" role="status">
+    <div className={emptyPanel} role="status">
       <strong style={{ fontSize: 16 }}>{title}</strong>
       {sub ? <span className="muted small">{sub}</span> : null}
     </div>
@@ -23,12 +24,12 @@ export function ShopPhotos({ shop }) {
     .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
   if (!list.length) return null;
   return (
-    <div className="photos" role="group" aria-label="Ảnh nơi làm việc">
+    <div className="tw-m-0 tw-mt-3 tw-grid tw-grid-cols-[repeat(auto-fill,minmax(min(100%,200px),260px))] tw-gap-3" role="group" aria-label="Ảnh nơi làm việc">
       {list.map((p, i) => (
-        <figure key={i}>
+        <figure className="tw-m-0" key={i}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.url} alt={p.caption || ('Ảnh nơi làm việc của ' + (shop.name || 'cửa hàng'))} loading="lazy" decoding="async" />
-          {p.caption ? <figcaption>{p.caption}</figcaption> : null}
+          <img className="tw-block tw-aspect-[4/3] tw-w-full tw-rounded tw-bg-surface-2 tw-object-cover" src={p.url} alt={p.caption || ('Ảnh nơi làm việc của ' + (shop.name || 'cửa hàng'))} loading="lazy" decoding="async" />
+          {p.caption ? <figcaption className="tw-mt-1.5 tw-text-[13px] tw-text-ink-3">{p.caption}</figcaption> : null}
         </figure>
       ))}
     </div>

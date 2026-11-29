@@ -5,6 +5,7 @@
 //   require 'seeker' | 'employer' | 'any' | '' (mặc định theo layout seeker/employer)
 //   isPublic  khách xem được: chưa đăng nhập thì hiện giao diện khách thay vì đẩy về /login
 //   wide    chân trang rộng (overview)
+import { wideContentWrap, contentWrap, pageLayout } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -14,11 +15,11 @@ import { BottomNav, Header } from './Header';
 export function Footer({ wide }) {
   if (wide) {
     return (
-      <footer className="foot"><div className="wrap-lg tw-pt-6 tw-pb-6 tw-flex tw-flex-wrap tw-justify-between tw-gap-3 tw-text-ink-3 tw-text-[14px]"><span>© CaRảnh · Bản quyền thuộc nhóm phát triển</span></div></footer>
+      <footer className="foot tw-border-0 tw-border-t tw-border-solid tw-border-line tw-bg-white"><div className={`${wideContentWrap} tw-pt-6 tw-pb-6 tw-flex tw-flex-wrap tw-justify-between tw-gap-3 tw-text-ink-3 tw-text-[14px]`}><span>© CaRảnh · Bản quyền thuộc nhóm phát triển</span></div></footer>
     );
   }
   return (
-    <footer className="foot"><div className="wrap"><span>© CaRảnh · Bản quyền thuộc nhóm phát triển</span><Link href="/overview">Tìm hiểu các chức năng</Link></div></footer>
+    <footer className="foot tw-border-0 tw-border-t tw-border-solid tw-border-line tw-bg-white"><div className={`${contentWrap} tw-flex tw-flex-wrap tw-justify-between tw-gap-2.5 tw-py-5 tw-text-[13px] tw-text-ink-4`}><span>© CaRảnh · Bản quyền thuộc nhóm phát triển</span><Link href="/overview">Tìm hiểu các chức năng</Link></div></footer>
   );
 }
 
@@ -46,7 +47,7 @@ export default function Page({ layout, active = '', cta, require, isPublic = fal
 
   if (state !== 'ready') return null; // chưa biết quyền: không vẽ gì để khỏi nháy giao diện sai
   return (
-    <div className="page">
+    <div className={pageLayout}>
       <Header layout={eff} active={active} cta={cta} />
       {children}
       {!noFooter && layout !== 'plain' && <Footer wide={wide} />}

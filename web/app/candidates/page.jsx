@@ -1,5 +1,6 @@
 'use client';
 // Nhà tuyển dụng: danh sách ứng viên tiềm năng. Ô tìm nằm ở thanh đầu trang (dùng chung qua Search).
+import { cardDescription, cardLayout, factGrid, pageStack, panelLayout, titleRow } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -20,16 +21,16 @@ function CandidateCard({ c }) {
   const meta = [WORKMODE[c.work_mode], c.area, age(c) ? age(c) + ' tuổi' : ''].filter(Boolean);
   const sl = (c.availability || []).map((a) => SLOT[a.slot] || a.slot);
   return (
-    <article className="card">
+    <article className={cardLayout}>
       <div className="tw-flex tw-items-start tw-gap-3"><Avatar c={c} />
         <div className="tw-min-w-0 tw-flex-1">
           <h3 className="tw-m-0 tw-text-[16px] tw-font-semibold tw-leading-[1.35]">{candidateName(c)}</h3>
           <p className="tw-mx-0 tw-mb-0 tw-mt-0.5 tw-text-[14px] tw-text-ink-3">{meta.join(' · ')}</p>
         </div>
         <Badge kind={c.has_experience ? 'ok' : ''}>{c.has_experience ? 'Có kinh nghiệm' : 'Chưa có kinh nghiệm'}</Badge></div>
-      <dl className="facts"><dt>Ngoại ngữ</dt><dd>{LANG[c.language_level] || '—'}</dd><dt>Thời gian rảnh</dt><dd>{sl.join(', ') || '—'}</dd></dl>
-      {c.availability_note ? <p className="desc">{c.availability_note}</p> : null}
-      <Link className="btn push" href={'/candidates/' + encodeURIComponent(c.user_id)}>Xem hồ sơ</Link>
+      <dl className={factGrid}><dt>Ngoại ngữ</dt><dd>{LANG[c.language_level] || '—'}</dd><dt>Thời gian rảnh</dt><dd>{sl.join(', ') || '—'}</dd></dl>
+      {c.availability_note ? <p className={cardDescription}>{c.availability_note}</p> : null}
+      <Link className="btn tw-mt-auto" href={'/candidates/' + encodeURIComponent(c.user_id)}>Xem hồ sơ</Link>
     </article>
   );
 }
@@ -75,9 +76,9 @@ function Candidates() {
   const count = loading ? 'Đang tìm…' : error ? '' : rows.length + ' ứng viên' + (rows.length === 50 ? ' (tối đa 50 kết quả, hãy thêm từ khóa/bộ lọc)' : '');
 
   return (
-    <main className="stack">
+    <main className={pageStack}>
       <h1 className="sr-only">Tìm ứng viên</h1>
-      <section className="panel" aria-labelledby="flt">
+      <section className={panelLayout} aria-labelledby="flt">
         <div className="row between"><h2 id="flt">Lọc và sắp xếp ứng viên</h2>
           <button type="button" className="btn btn-sm" onClick={() => { setFilter(NO_FILTER); search.setValue(''); setQ(''); }}>Xóa bộ lọc</button></div>
         <div className="tw-grid tw-grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] tw-items-end tw-gap-4">
@@ -98,7 +99,7 @@ function Candidates() {
             <select id="fsort" value={filter.sort} onChange={(e) => set('sort', e.target.value)}><option value="updated">Mới cập nhật hồ sơ</option><option value="experience">Có kinh nghiệm trước</option><option value="age">Tuổi tăng dần</option></select></div>
         </div>
       </section>
-      <div className="title-row"><h2 className="tw-m-0 tw-text-[24px] tw-font-bold tw-tracking-[-.01em]">Những ứng viên tiềm năng</h2><span className="muted small" aria-live="polite">{count}</span></div>
+      <div className={titleRow}><h2 className="tw-m-0 tw-text-[24px] tw-font-bold tw-tracking-[-.01em]">Những ứng viên tiềm năng</h2><span className="muted small" aria-live="polite">{count}</span></div>
       <div aria-busy={loading}>
         {loading ? <p className="muted" role="status">Đang tìm ứng viên…</p>
           : error ? <p className="msg err" role="alert">Không tải được danh sách ứng viên: {error}</p>

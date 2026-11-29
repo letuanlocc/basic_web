@@ -192,12 +192,12 @@ export function ShopPhotosField({ form }) {
   const list = form.photos.slice().sort((a, b) => a.sort_order - b.sort_order);
   return (
     <div className="field"><span className="lab">Ảnh nơi làm việc (mặt tiền, khu vực làm việc, quầy)</span>
-      <div id="photos" className="thumbs">
+      <div id="photos" className="tw-grid tw-grid-cols-[repeat(auto-fill,minmax(120px,1fr))] tw-gap-3 empty:tw-hidden">
         {list.map((p) => (
-          <div className="thumb" key={p.id}>
+          <div className="tw-relative tw-aspect-[4/3] tw-overflow-hidden tw-rounded tw-border tw-border-solid tw-border-line tw-bg-surface-2" key={p.id}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={p.url} alt="Ảnh nơi làm việc" />
-            <button type="button" aria-label="Xóa ảnh" onClick={() => form.removePhoto(p.id)}>Xóa</button>
+            <img className="tw-block tw-size-full tw-object-cover" src={p.url} alt="Ảnh nơi làm việc" />
+            <button type="button" className="tw-absolute tw-right-1.5 tw-top-1.5 tw-min-h-8 tw-rounded-sm tw-border-0 tw-bg-[rgba(22,24,29,.78)] tw-px-2.5 tw-py-0 tw-text-[13px] tw-text-white" aria-label="Xóa ảnh" onClick={() => form.removePhoto(p.id)}>Xóa</button>
           </div>
         ))}
       </div>

@@ -1,5 +1,6 @@
 'use client';
 // Người tìm việc: đăng ký ca làm theo tuần (+ báo bận + đồng bộ Google Calendar)
+import { pageStack } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import GoogleCalendar from '@/components/GoogleCalendar';
@@ -189,7 +190,7 @@ export default function SchedulePage() {
 
   return (
     <Page layout="seeker" active="schedule">
-      <main className="stack">
+      <main className={pageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/jobs">Trang chủ</Link> → <Link href="/my-jobs">Xem công việc</Link> → <span>Đăng ký lịch làm</span></nav>
         <h1 className="tw-m-0 tw-text-[26px]">Đăng ký lịch làm</h1>
         <GoogleCalendar savedRef={savedRef} />
