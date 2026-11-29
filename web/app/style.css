@@ -64,6 +64,11 @@ a.card, article.card:hover { border-color: var(--primary-line); box-shadow: 0 10
 .initial.round { border-radius: 50%; background: var(--primary-soft); color: var(--primary-dark); }
 .initial.xl { width: 88px; height: 88px; font-size: 32px; }
 .initial img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.job-skeleton { min-height: 220px; gap: 16px; pointer-events: none; }
+.job-skeleton-line { display: block; width: 100%; height: 12px; border-radius: 999px; background: var(--line-3); animation: crSkeleton 1.2s ease-in-out infinite alternate; }
+.job-skeleton-title { width: 70%; height: 18px; }
+.job-skeleton-short { width: 45%; }
+@keyframes crSkeleton { from { opacity: .55; } to { opacity: 1; } }
 .muted { color: var(--text-3); }
 .small { font-size: 14px; }
 .tiny { font-size: 13px; }

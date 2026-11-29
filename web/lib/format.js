@@ -42,6 +42,12 @@ export function whenText(p) {
   return t.join(' · ') || 'Theo thỏa thuận';
 }
 
+export function nameInitial(name) {
+  const clean = String(name || '').replace(/^\s*\[[^\]]*\]\s*/, '').trim();
+  const letter = Array.from(clean).find((char) => /[\p{L}\p{N}]/u.test(char));
+  return (letter || '?').toUpperCase();
+}
+
 // ---- Lịch theo tuần ----
 export const DAY_LONG = ['Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy', 'Chủ nhật'];
 export const isoDate = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
