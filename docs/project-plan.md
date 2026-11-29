@@ -16,7 +16,7 @@ Nền tảng việc làm part-time: chủ quán đăng tin tuyển và xếp ca;
 | Hoàng Bùi Anh Tài | AnhTai0307 | Tài khoản và kiểm thử giao diện | Đăng nhập, đăng ký, hồ sơ, kiểm tra trùng email/SĐT, báo lỗi tại từng ô của form đăng ký, kiểm thử form và sửa giao diện |
 
 ## Cột mốc (milestone)
-Ngày được tính theo hạn nộp bài; chỉnh nếu giảng viên công bố ngày khác.
+Các ngày dưới đây là mốc đã ghi trong kế hoạch của nhóm. [Các GitHub Milestone](https://github.com/letuanlocc/basic_web/milestones?state=all) được tạo ngày 25/11/2026, sau các hạn M1-M4 trong bảng. Hai issue mở trước ngày đó là [#16](https://github.com/letuanlocc/basic_web/issues/16) và [#29](https://github.com/letuanlocc/basic_web/issues/29).
 
 | Mốc | Hạn | Nội dung | Trạng thái |
 |---|---|---|---|
@@ -28,10 +28,14 @@ Ngày được tính theo hạn nộp bài; chỉnh nếu giảng viên công b�
 
 ## Quy trình làm việc
 - Mỗi việc có một issue (nhãn + người nhận + milestone) → nhánh `feature/...` hoặc `fix/...` → Pull Request ghi `Closes #n` → review → merge vào `develop`/`main`. Mẫu issue/PR ở thư mục [.github/](../.github/).
-- Commit theo dạng `feat:`, `fix:`, `docs:`, `test:`, `perf:`, một commit một việc.
+- Commit theo dạng `feat:`, `fix:`, `docs:`, `test:`, `perf:`, một commit một việc và có số issue. Mời một thành viên khác review PR trước khi merge theo [#102](https://github.com/letuanlocc/basic_web/issues/102).
 
 ## Biên bản họp
 Điền sau mỗi buổi họp (mẫu ở [meeting-notes.md](meeting-notes.md)).
 
 ## Issue theo dõi
 Việc còn lại của M5 nằm trong GitHub Issues (có nhãn, người nhận, milestone): [danh sách issue mở](https://github.com/letuanlocc/basic_web/issues). Issue #16 (sửa tin tuyển) và #29 (Google Calendar) thuộc M2 và M3.
+
+## Hoàn thiện hồ sơ nộp bài
+
+Nguyễn Tuấn Tài ([hadess-95](https://github.com/hadess-95)) phụ trách [issue #120](https://github.com/letuanlocc/basic_web/issues/120) trong M5. Bằng chứng gồm [wireframe bổ sung](wireframes.md), [Tailwind component](../web/app/tailwind.css), [ảnh responsive và test](manual-test.md), [mục lục Lighthouse](lighthouse/README.md) và [bảng xử lý góp ý](feedback/received.md). Xem issue để theo dõi PR và lượt review.

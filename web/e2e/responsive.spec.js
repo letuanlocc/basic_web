@@ -21,6 +21,15 @@ async function assertNoHorizontalOverflow(page) {
   );
 }
 
+async function capture(page, routeName, viewport) {
+  await page.evaluate(async () => { await document.fonts.ready; });
+  await page.screenshot({
+    path: path.join(SCREENSHOT_DIR, routeName + '-' + viewport.key + '.png'),
+    animations: 'disabled',
+    fullPage: routeName === 'register',
+  });
+}
+
 test.describe('Luồng 4 - Kiểm thử Responsive 375px / 768px / 1280px & chụp bằng chứng', () => {
   test.beforeAll(() => {
     fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -38,10 +47,12 @@ test.describe('Luồng 4 - Kiểm thử Responsive 375px / 768px / 1280px & ch�
       await page.goto('/login');
       await expect(page.getByRole('heading', { name: 'Chào mừng quay lại' })).toBeVisible();
       await assertNoHorizontalOverflow(page);
-      await page.screenshot({
-        path: path.join(SCREENSHOT_DIR, `login-${vp.key}.png`),
-        fullPage: false,
-      });
+      await capture(page, 'login', vp);
+
+      await page.goto('/register');
+      await expect(page.getByLabel('Nhập lại mật khẩu', { exact: true })).toHaveAttribute('placeholder', 'Nhập lại mật khẩu');
+      await assertNoHorizontalOverflow(page);
+      await capture(page, 'register', vp);
 
       // Đăng nhập để kiểm tra các trang seeker có header + bottomnav
       await loginAsSeeker(page);
@@ -67,29 +78,21 @@ test.describe('Luồng 4 - Kiểm thử Responsive 375px / 768px / 1280px & ch�
         await expect(bottomNav).toBeHidden();
       }
 
-      await page.screenshot({
-        path: path.join(SCREENSHOT_DIR, `jobs-${vp.key}.png`),
-        fullPage: false,
-      });
+      await expect(page.getByText('Làm việc từ xa', { exact: true }).first()).toBeVisible();
+      await capture(page, 'jobs', vp);
 
       // 3. Trang chi tiết việc làm (/jobs/1)
       await page.goto('/jobs/1');
       await expect(page.getByRole('heading', { name: 'Nhân viên pha chế ca sáng' })).toBeVisible();
       await assertNoHorizontalOverflow(page);
-      await page.screenshot({
-        path: path.join(SCREENSHOT_DIR, `job-detail-${vp.key}.png`),
-        fullPage: false,
-      });
+      await capture(page, 'job-detail', vp);
 
       // 4. Trang đăng ký lịch làm (/schedule?position=3)
       await page.goto('/schedule?position=3');
       await expect(page.getByRole('heading', { name: 'Đăng ký lịch làm' })).toBeVisible();
       await expect(page.locator('.sched-wrap')).toBeVisible();
       await assertNoHorizontalOverflow(page);
-      await page.screenshot({
-        path: path.join(SCREENSHOT_DIR, `schedule-${vp.key}.png`),
-        fullPage: false,
-      });
+      await capture(page, 'schedule', vp);
     });
   }
 });

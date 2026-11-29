@@ -213,3 +213,9 @@ erDiagram
 - **Quan hệ `shift_assignments`, `seeker_busy_slots`, `calendar_events.shift_id`:** vẽ theo quan hệ logic; schema chưa khai báo khóa ngoại cho các cột này ở tầng dữ liệu.
 - **Kiểu enum** (`user_role`, `work_mode`, `salary_unit`, `application_status`…) được định nghĩa trong Postgres. Giá trị cụ thể xem trong Supabase → Database → Enumerated Types.
 - Script tạo và thay đổi schema: thư mục [supabase/](../supabase/) (migration theo ngày và các hàm RPC).
+
+## Phạm vi khôi phục
+
+- ERD mô tả lược đồ công khai của project Supabase CaRảnh. [Schema Visualizer của project](https://supabase.com/dashboard/project/uhaakvedcnodndhpvurt/database/schemas) dùng để đối chiếu bảng và quan hệ khi có quyền truy cập.
+- [Các script SQL](../supabase/) chứa thay đổi về giờ làm, lịch và Google Calendar. Chúng dựa trên các bảng lõi đã tồn tại. Để khởi tạo một project Supabase trống, cần bản export chỉ gồm schema có cả view, hàm, trigger, quyền và RLS, rồi xác minh trên project thử.
+- Biên bản ghi nhận buổi duyệt ngày 09/11/2026. [Lịch sử commit](https://github.com/letuanlocc/basic_web/commit/1f21dc8) ghi ngày đưa biên bản vào Git là 26/11/2026.

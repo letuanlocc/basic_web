@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// Tailwind chỉ dùng cho class tiện ích (bố cục, khoảng cách, chữ). Màu, font, bo góc lấy đúng từ bộ token trong
+// Bản Next.js dùng utilities tw-* và @apply cho các component dùng chung. Màu, font, bo góc theo bộ token trong
 // app/style.css (:root) và CLAUDE.md; không thêm màu hay bo góc ngoài bộ token.
 module.exports = {
   content: ['./app/**/*.{js,jsx}', './components/**/*.{js,jsx}', './lib/**/*.js'],

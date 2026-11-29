@@ -105,7 +105,7 @@ export default function RegisterPage() {
             <div className="field"><label htmlFor="phone">Số điện thoại</label><input id="phone" name="phone" type="tel" placeholder="09xx xxx xxx" {...inv('phone')} /><FieldErr id="phone" text={errs.phone} /></div>
             <div className="field"><label htmlFor="email">Email</label><input id="email" name="email" type="email" placeholder="ban@email.com" {...inv('email')} /><FieldErr id="email" text={errs.email} /></div>
             <div className="field"><label htmlFor="pw">Mật khẩu</label><PasswordInput id="pw" name="pw" meter placeholder="Tối thiểu 8 ký tự" autoComplete="new-password" {...inv('pw')} /><FieldErr id="pw" text={errs.pw} /></div>
-            <div className="field"><label htmlFor="pw2">Nhập lại mật khẩu</label><PasswordInput id="pw2" name="pw2" placeholder="••••••••" autoComplete="new-password" {...inv('pw2')} /><FieldErr id="pw2" text={errs.pw2} /></div>
+            <div className="field"><label htmlFor="pw2">Nhập lại mật khẩu</label><PasswordInput id="pw2" name="pw2" placeholder="Nhập lại mật khẩu" autoComplete="new-password" {...inv('pw2')} /><FieldErr id="pw2" text={errs.pw2} /></div>
           </div>
           <Msg msg={msg} />
           {resend && <div><button type="button" className="btn" disabled={left > 0} onClick={resendMail}>Gửi lại email xác nhận{left > 0 ? ` (${left}s)` : ''}</button></div>}
