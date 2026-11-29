@@ -261,4 +261,5 @@ erDiagram
 - **Bảo mật:** khóa bí mật chỉ ở server; bảng chứa token Google bật RLS và khóa quyền anon/authenticated; mọi thao tác ghi đi qua token người dùng.
 - Quy ước giao diện và tiến độ tích hợp Google Calendar chi tiết: [CLAUDE.md](CLAUDE.md). Dịch vụ NER: [ner-service/README.md](ner-service/README.md).
 - **Hồ sơ dự án và bằng chứng:** [kế hoạch, vai trò, milestone](docs/project-plan.md) · [biên bản họp](docs/meeting-notes.md) · [wireframe](docs/wireframes.md) · [bảng test giao diện](docs/manual-test.md) · [Lighthouse nhiều trang](docs/lighthouse/README.md) · [góp ý chéo](docs/feedback/README.md) ([đã gửi](docs/feedback/given.md), [nhận được](docs/feedback/received.md)).
+- [Minh chứng đóng góp của Nguyễn Tuấn Tài (hadess-95)](docs/project-plan.md#minh-chứng-đóng-góp-của-nguyễn-tuấn-tài).
 - **Quy trình:** `main` (ổn định) ← `develop` (tích hợp) ← `feature/...`, mỗi tính năng một nhánh và một Pull Request.
