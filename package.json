@@ -10,7 +10,9 @@
     "build:css": "tailwindcss -i ./tailwind/input.css -o ./public/css/tailwind.css --minify",
     "watch:css": "tailwindcss -i ./tailwind/input.css -o ./public/css/tailwind.css --watch",
     "dev:web": "npm --prefix web run dev",
-    "build:web": "npm --prefix web run build"
+    "build:web": "npm --prefix web run build",
+    "test:e2e": "npm --prefix web run test:e2e",
+    "test:e2e:ui": "npm --prefix web run test:e2e:ui"
   },
   "dependencies": {
     "@sentry/node": "^11.14.0",

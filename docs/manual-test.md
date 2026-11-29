@@ -1,5 +1,40 @@
 # Bảng test thủ công giao diện
 
+## Bằng chứng kiểm thử Playwright tự động
+
+**Ngày chạy:** 29/11/2026  
+**Môi trường:** Chrome/Chromium trên máy local, mock API tại `localhost:3199`, ứng dụng Next.js tại `localhost:3001`  
+**Lệnh:** `cd basic_web/web && npm run test:e2e -- --reporter=line`  
+**Kết quả:** **17/17 test đạt**
+
+| Nhóm test | Số test | Kết quả |
+|---|---:|---|
+| Lưu việc, ứng tuyển và lịch làm | 4 | Đạt |
+| Xác thực và validation | 6 | Đạt |
+| Tìm kiếm, lọc và phân trang | 4 | Đạt |
+| Responsive 375px / 768px / 1280px | 3 | Đạt |
+| **Tổng cộng** | **17** | **Đạt** |
+
+Các luồng đã được Playwright kiểm tra:
+
+- Đăng ký trống, sai định dạng, trùng email, đăng ký thành công.
+- Đăng nhập sai, đăng nhập thành công và đăng xuất.
+- Lưu/bỏ lưu việc, ứng tuyển/hủy hồ sơ và quản lý ở `/my-jobs`.
+- Chọn ca, cảnh báo giờ tối thiểu, báo bận và lưu lịch.
+- Tìm kiếm, lọc Online/Offline, sắp xếp lương và phân trang.
+- Kiểm tra không tràn ngang tại ba kích thước màn hình.
+
+### Screenshot bằng chứng responsive
+
+Ảnh dưới đây được Playwright tạo tự động trong thư mục `docs/e2e/` tại lần chạy 29/11/2026.
+
+| Trang | 375px | 768px | 1280px |
+|---|---|---|---|
+| Đăng nhập | [login-mobile-375.png](e2e/login-mobile-375.png) | [login-tablet-768.png](e2e/login-tablet-768.png) | [login-desktop-1280.png](e2e/login-desktop-1280.png) |
+| Danh sách việc | [jobs-mobile-375.png](e2e/jobs-mobile-375.png) | [jobs-tablet-768.png](e2e/jobs-tablet-768.png) | [jobs-desktop-1280.png](e2e/jobs-desktop-1280.png) |
+| Chi tiết việc | [job-detail-mobile-375.png](e2e/job-detail-mobile-375.png) | [job-detail-tablet-768.png](e2e/job-detail-tablet-768.png) | [job-detail-desktop-1280.png](e2e/job-detail-desktop-1280.png) |
+| Đăng ký lịch làm | [schedule-mobile-375.png](e2e/schedule-mobile-375.png) | [schedule-tablet-768.png](e2e/schedule-tablet-768.png) | [schedule-desktop-1280.png](e2e/schedule-desktop-1280.png) |
+
 Kết quả dưới đây do Claude chạy thật (riêng ca 7, 8 và phần giới hạn giờ/ngày của ca 14 do Lê Tuấn Lộc tự test, vì Claude không được nhập mật khẩu) bằng Chrome trên bản triển khai, bằng cách thao tác DOM và đo bằng script. Ảnh chụp 3 kích thước (điện thoại 375px, tablet 768px, desktop 1280px) ở `docs/screenshots/test/`. Ca ghi **Chưa test** là chưa chạy.
 
 **Môi trường:** Chrome, bản triển khai https://basic-web-rho.vercel.app. **Ngày test:** 25/11/2026 · **Người test:** Lê Tuấn Lộc (Claude thao tác trên phiên đã đăng nhập của Lộc, có sự cho phép ghi vào dữ liệu thật)
