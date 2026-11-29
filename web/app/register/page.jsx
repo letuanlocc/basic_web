@@ -1,4 +1,5 @@
 'use client';
+import { widePageStack, formCard } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -90,9 +91,9 @@ export default function RegisterPage() {
 
   return (
     <Page layout="plain" cta="login">
-      <main className="stack-lg">
+      <main className={widePageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Trang chủ</Link> → <span>Đăng ký</span></nav>
-        <form className="form-card tw-self-center tw-max-w-[560px]" onSubmit={submit} noValidate>
+        <form className={`${formCard} tw-self-center tw-max-w-[560px]`} onSubmit={submit} noValidate>
           <div><h1>Tạo tài khoản</h1><p className="lead">Bước 1/2 · Thông tin đăng nhập</p></div>
           <fieldset><legend>Bạn là</legend>
             <div className="role-pick">

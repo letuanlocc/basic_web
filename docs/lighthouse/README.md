@@ -66,3 +66,15 @@ Với `/candidates`, dùng tài khoản demo chủ quán và xác nhận danh s�
 |---|---|---|---|
 | Desktop | Chưa đạt | Đạt | [HTML Desktop](next-candidates-after-local-desktop-2026-11-28.html) |
 | Mobile | Chưa đạt | Đạt | [HTML Mobile](next-candidates-after-local-mobile-2026-11-28.html) |
+
+
+#### Đối chiếu CLS Desktop trên Chi tiết việc (#101)
+
+Ngày 29/11/2026, đo `/jobs/5` bằng Chrome 158 và Lighthouse 13.5.0, chế độ Navigation, viewport 966 × 718 px. Hai bản Next.js chạy bằng production build cục bộ và dùng cùng API CaRảnh. Mỗi bản đo ba lần với phiên Chrome mới, cùng cấu hình Lighthouse Desktop và thêm 1.200 ms cho các yêu cầu tải font từ `fonts.gstatic.com` để tái hiện tải font chậm.
+
+| Phiên bản | CLS ba lượt | CLS trung vị | Performance | Accessibility / Best Practices / SEO | FCP | LCP | TBT | HTML lượt trung vị |
+|---|---|---:|---:|---|---|---|---|---|
+| Trước sửa (`display=swap`) | 0,460 / 0,466 / 0,468 | 0,466 | 74 | 100 / 100 / 100 | 0,50 s | 1,61 s | 45 ms | [HTML trước sửa](next-job-detail-cls-before-local-desktop-2026-11-29.html) |
+| Sau sửa (`display=optional`) | 0 / 0 / 0 | 0 | 96 | 100 / 100 / 100 | 0,47 s | 1,42 s | 1 ms | [HTML sau sửa](next-job-detail-cls-after-local-desktop-2026-11-29.html) |
+
+Lighthouse quy lượt dịch chuyển lớn nhất trước sửa cho web font trong khối nội dung chính. Ảnh nơi làm việc đã có tỷ lệ khung 4:3. `display=optional` giúp trình duyệt giữ font hệ thống nếu Be Vietnam Pro tải muộn. Cả ba lượt sau sửa đều dưới ngưỡng CLS 0,1. Bảng trên phản ánh bài đo có kiểm soát trên build cục bộ. Bảng ngày 28/11 lưu kết quả production lịch sử.

@@ -1,5 +1,6 @@
 // Server Component: đọc chi tiết tin tuyển trên máy chủ (Supabase) và dựng sẵn nội dung.
 // Phần ứng tuyển / lưu việc / người liên hệ cần biết ai đang xem nên nằm ở JobPanel (client).
+import { titleRow, detailSection, badgeRow, factGrid, pageStack } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
@@ -42,27 +43,27 @@ export default async function JobDetailPage({ params }) {
     const shop = p.shop || {};
     body = (
       <>
-        <div className="title-row"><h1>{p.title}</h1></div>
+        <div className={titleRow}><h1>{p.title}</h1></div>
         <JobPanel initial={p}>
-          <section className="sect"><h2>Thông tin chung</h2>
-            <div className="badges">
+          <section className={detailSection}><h2>Thông tin chung</h2>
+            <div className={badgeRow}>
               <Badge kind={p.mode === 'online' ? '' : 'ok'}>{p.mode === 'online' ? 'Online' : 'Offline'}</Badge>
               {p.no_experience ? <Badge>Không cần kinh nghiệm</Badge> : null}
               {p.accepts_intern ? <Badge>Nhận thực tập</Badge> : null}
             </div>
             {p.summary ? <p className="tw-m-0">{p.summary}</p> : null}
-            <dl className="facts"><dt>Địa điểm</dt><dd>{p.mode === 'online' ? 'Làm việc từ xa' : (p.address || '—')}</dd><dt>Cách làm việc</dt><dd>{p.work_form || '—'}</dd>
+            <dl className={factGrid}><dt>Địa điểm</dt><dd>{p.mode === 'online' ? 'Làm việc từ xa' : (p.address || '—')}</dd><dt>Cách làm việc</dt><dd>{p.work_form || '—'}</dd>
               <dt>Ngày bắt đầu</dt><dd>{dateVN(p.start_date)}</dd></dl></section>
-          <section className="sect"><h2>Mô tả công việc</h2>
+          <section className={detailSection}><h2>Mô tả công việc</h2>
             <Items title="Nhiệm vụ chính" items={kinds('task')} /><Items title="Yêu cầu ứng viên" items={kinds('requirement')} /><Items title="Quyền lợi" items={kinds('perk')} /></section>
-          <section className="sect"><h2>Lịch làm việc</h2>
-            <dl className="facts"><dt>Ngày làm</dt><dd>{workDays(p) || '—'}</dd>
+          <section className={detailSection}><h2>Lịch làm việc</h2>
+            <dl className={factGrid}><dt>Ngày làm</dt><dd>{workDays(p) || '—'}</dd>
               <dt>Giờ mở cửa</dt><dd>{p.open_hour != null ? hh(p.open_hour) + ' – ' + hh(p.close_hour) : '—'}</dd>
               <dt>Ca làm</dt><dd>{(p.shifts || []).length ? p.shifts.map((s, i) => <span key={i}>{i ? <br /> : null}{s.name} ({hh(s.start_hour)}–{hh(s.end_hour)})</span>) : '—'}</dd>
               {p.min_week_hours != null || p.max_week_hours != null ? <><dt>Giờ/tuần</dt><dd>{p.min_week_hours || 0} – {p.max_week_hours || '…'} giờ</dd></> : null}
               {p.max_day_hours != null ? <><dt>Tối đa/ngày</dt><dd>{p.max_day_hours} giờ</dd></> : null}</dl></section>
-          <section className="sect"><h2>Thông tin nhà tuyển dụng</h2>
-            <dl className="facts"><dt>Tên</dt><dd className="b">{shop.name || p.shop_name}</dd>
+          <section className={detailSection}><h2>Thông tin nhà tuyển dụng</h2>
+            <dl className={factGrid}><dt>Tên</dt><dd className="b">{shop.name || p.shop_name}</dd>
               <dt>Địa chỉ</dt><dd>{[shop.address, shop.ward, shop.city].filter(Boolean).join(', ') || '—'}</dd>
               {shop.phone ? <><dt>SĐT cửa hàng</dt><dd>{shop.phone}</dd></> : null}
               {shop.fanpage_url ? <><dt>Website</dt><dd>{shop.fanpage_url}</dd></> : null}</dl>
@@ -74,7 +75,7 @@ export default async function JobDetailPage({ params }) {
 
   return (
     <Page layout="seeker" active="home" isPublic>
-      <main className="stack">
+      <main className={pageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/jobs">Trang chủ</Link> → <span>Chi tiết công việc</span></nav>
         <div>{body}</div>
         <Link className="btn tw-self-center" href="/jobs">Về trang chủ</Link>

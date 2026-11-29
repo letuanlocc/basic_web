@@ -1,4 +1,5 @@
 'use client';
+import { widePageStack, formCard } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -67,10 +68,10 @@ export default function ChangePasswordPage() {
 
   return (
     <Page layout="plain" require="any">
-      <main className="stack-lg">
+      <main className={widePageStack}>
         <h1 style={{ alignSelf: 'center', margin: 0, fontSize: 28 }}>Tài khoản &amp; bảo mật</h1>
 
-        <form className="form-card" style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={pass.submit}>
+        <form className={formCard} style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={pass.submit}>
           <div><h2 style={{ margin: 0, fontSize: 20 }}>Đổi mật khẩu</h2><p className="lead">Nhập mật khẩu hiện tại và mật khẩu mới của bạn.</p></div>
           <div className="field"><label htmlFor="cur">Mật khẩu hiện tại</label><PasswordInput id="cur" name="cur" autoComplete="current-password" /></div>
           <div className="field"><label htmlFor="pw">Mật khẩu mới</label><PasswordInput id="pw" name="pw" meter placeholder="Tối thiểu 8 ký tự" autoComplete="new-password" /></div>
@@ -79,7 +80,7 @@ export default function ChangePasswordPage() {
           <button type="submit" className="btn btn-primary btn-lg" disabled={pass.busy}>{pass.busy ? 'Đang lưu…' : 'Lưu mật khẩu mới'}</button>
         </form>
 
-        <form className="form-card" style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={mail.submit}>
+        <form className={formCard} style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={mail.submit}>
           <div><h2 style={{ margin: 0, fontSize: 20 }}>Đổi email đăng nhập</h2><p className="lead">Dùng email mới từ lần đăng nhập sau.</p></div>
           <div className="field"><label htmlFor="newmail">Email mới</label><input id="newmail" name="newmail" type="email" placeholder="ban@email.com" autoComplete="email" /></div>
           <div className="field"><label htmlFor="pwe">Mật khẩu hiện tại</label><PasswordInput id="pwe" name="pwe" autoComplete="current-password" /></div>
@@ -87,10 +88,10 @@ export default function ChangePasswordPage() {
           <button type="submit" className="btn btn-lg" disabled={mail.busy}>{mail.busy ? 'Đang lưu…' : 'Lưu email mới'}</button>
         </form>
 
-        <form className="form-card" style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={del.submit}>
+        <form className={formCard} style={{ alignSelf: 'center', maxWidth: 440, width: '100%' }} onSubmit={del.submit}>
           <div><h2 style={{ margin: 0, fontSize: 20 }}>Xóa tài khoản</h2><p className="lead">Toàn bộ hồ sơ và dữ liệu của bạn sẽ bị xóa vĩnh viễn, không khôi phục được.</p></div>
           <div className="field"><label htmlFor="pwd">Mật khẩu hiện tại</label><PasswordInput id="pwd" name="pwd" autoComplete="current-password" /></div>
-          <label className="remember"><input type="checkbox" id="sure" name="sure" /> Tôi hiểu tài khoản sẽ bị xóa vĩnh viễn</label>
+          <label className="tw-flex tw-min-h-11 tw-cursor-pointer tw-items-center tw-gap-2.5 tw-text-[14px]"><input className="tw-m-0 tw-size-[18px] tw-accent-primary" type="checkbox" id="sure" name="sure" /> Tôi hiểu tài khoản sẽ bị xóa vĩnh viễn</label>
           <Msg msg={del.msg} />
           <button type="submit" className="btn btn-danger btn-lg" disabled={del.busy}>{del.busy ? 'Đang xóa…' : 'Xóa tài khoản'}</button>
         </form>

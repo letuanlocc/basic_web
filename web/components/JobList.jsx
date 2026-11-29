@@ -1,6 +1,7 @@
 'use client';
 // Danh sách việc + tìm bằng AI (NER) + chip bộ lọc. Dùng cho trang chủ (khách) và /jobs (người tìm việc).
 // initial: trang đầu (bộ lọc mặc định) đã đọc sẵn trên máy chủ; null/không truyền thì tự tải ở trình duyệt.
+import { cardGrid, cardLayout, pageStack, titleRow } from '@/lib/layout-classes';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { pub } from '@/lib/auth';
 import { JOB_PAGE as LIMIT } from '@/lib/format';
@@ -89,8 +90,8 @@ export default function JobList({ variant, initial = null }) {
   const count = loading ? 'Đang tải việc làm…' : rows.length + (more ? '+' : '') + ' việc';
 
   const filterBox = (
-    <section className="panel tw-flex-row tw-flex-wrap tw-items-center tw-py-3.5 tw-px-4 tw-gap-y-2.5 tw-gap-x-4" aria-labelledby="flt">
-      <h2 className="tw-text-[14px] tw-font-semibold tw-text-ink-2" id="flt">Lọc và sắp xếp</h2>
+    <section className="tw-flex tw-flex-row tw-flex-wrap tw-items-center tw-gap-y-2.5 tw-gap-x-4 tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-py-3.5 tw-px-4" aria-labelledby="flt">
+      <h2 className="tw-m-0 tw-text-[14px] tw-font-semibold tw-text-ink-2" id="flt">Lọc và sắp xếp</h2>
       <div className="chips scroll-x" role="group" aria-label="Lọc việc">
         {FILTERS.map(([k, text]) => (
           <button key={k} type="button" className="chip" aria-pressed={filter === k} onClick={() => setFilter(k)}>{text}</button>
@@ -111,9 +112,9 @@ export default function JobList({ variant, initial = null }) {
     <>
       <Notice msg={err ? { text: err } : null} />
       {loading && rows.length === 0
-        ? <div className="grid-cards" role="status" aria-label="Đang tải việc làm">
+        ? <div className={cardGrid} role="status" aria-label="Đang tải việc làm">
             {[0, 1, 2].map((item) => (
-              <div className="card job-skeleton" key={item} aria-hidden="true">
+              <div className={cardLayout + ' job-skeleton'} key={item} aria-hidden="true">
                 <span className="job-skeleton-line job-skeleton-title" />
                 <span className="job-skeleton-line job-skeleton-short" />
                 <span className="job-skeleton-line" />
@@ -122,7 +123,7 @@ export default function JobList({ variant, initial = null }) {
             ))}
           </div>
         : null}
-      <div className="grid-cards">
+      <div className={cardGrid}>
         {rows.map((p) => <JobCard key={p.id} p={p} />)}
       </div>
       {!loading && !err && rows.length === 0 && <Empty title="Chưa có việc phù hợp" sub="Thử bỏ bớt bộ lọc hoặc đổi từ khóa tìm kiếm." />}
@@ -132,10 +133,10 @@ export default function JobList({ variant, initial = null }) {
 
   if (variant === 'guest') {
     return (
-      <main className="stack">
+      <main className={pageStack}>
         {filterBox}
         <section className="tw-flex tw-flex-col tw-gap-4" aria-labelledby="jobs-h">
-          <div className="title-row"><h1 id="jobs-h">Việc làm mới nhất</h1><span className="muted small">{count}</span></div>
+          <div className={titleRow}><h1 id="jobs-h">Việc làm mới nhất</h1><span className="muted small">{count}</span></div>
           {aiChips}
           {results}
         </section>
@@ -143,9 +144,9 @@ export default function JobList({ variant, initial = null }) {
     );
   }
   return (
-    <main className="stack">
+    <main className={pageStack}>
       {filterBox}
-      <div className="title-row"><h1>Việc làm dành cho bạn</h1><span className="muted small">{count}</span></div>
+      <div className={titleRow}><h1>Việc làm dành cho bạn</h1><span className="muted small">{count}</span></div>
       {aiChips}
       {results}
     </main>

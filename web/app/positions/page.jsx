@@ -1,4 +1,5 @@
 'use client';
+import { columnStack, cardLayout, cardHeader, factGrid, pageStack } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import Page from '@/components/Page';
@@ -66,12 +67,12 @@ export default function PositionsPage() {
   else if (!rows.length) body = <Empty title="Chưa có vị trí nào" sub={'Bấm "+ Đăng tin tuyển" để tạo vị trí đầu tiên.'} />;
   else {
     body = (
-      <div className="stack-col" style={{ gap: 16 }}>
+      <div className={columnStack} style={{ gap: 16 }}>
         {rows.map((p) => (
-          <article className="card" key={p.id}>
-            <div className="card-head"><div className="grow"><h3>{p.title}</h3><p>{whenText(p)}</p></div>
+          <article className={cardLayout} key={p.id}>
+            <div className={cardHeader}><div className="grow"><h3>{p.title}</h3><p>{whenText(p)}</p></div>
               <Badge kind={p.is_open ? 'ok' : ''}>{p.is_open ? 'Đang tuyển' : 'Đã đóng'}</Badge></div>
-            <dl className="facts"><dt>Lương</dt><dd className="b">{formatSalary(p)}</dd><dt>Đã nhận</dt><dd>{p.filled}/{p.headcount} người</dd>
+            <dl className={factGrid}><dt>Lương</dt><dd className="b">{formatSalary(p)}</dd><dt>Đã nhận</dt><dd>{p.filled}/{p.headcount} người</dd>
               <dt>Hồ sơ chờ</dt><dd>{p.pending}</dd><dt>Hạn ứng tuyển</dt><dd>{dateVN(p.deadline)}</dd></dl>
             <div className="row">
               <button type="button" className="btn" onClick={() => setOpen((o) => ({ ...o, [p.id]: !o[p.id] }))}>Hồ sơ ứng viên</button>
@@ -88,7 +89,7 @@ export default function PositionsPage() {
 
   return (
     <Page layout="employer" active="positions">
-      <main className="stack">
+      <main className={pageStack}>
         <div><h1 style={{ margin: '0 0 4px', fontSize: 24 }}>Vị trí &amp; tuyển dụng</h1><p className="muted small" style={{ margin: 0 }}>{rows ? rows.length + ' vị trí' : ''}</p></div>
         <div>{body}</div>
       </main>

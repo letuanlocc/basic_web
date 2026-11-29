@@ -1,4 +1,5 @@
 'use client';
+import { pageStack, formCard, formActions } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import Page from '@/components/Page';
@@ -12,9 +13,9 @@ export default function ProfilePage() {
 
   return (
     <Page layout="seeker" active="profile">
-      <main className="stack">
+      <main className={pageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/jobs">Trang chủ</Link> → <span>Hồ sơ</span></nav>
-        <form className="form-card" ref={form.formRef} onSubmit={form.submit} style={{ maxWidth: 900, alignSelf: 'center', gap: 22 }}>
+        <form className={formCard} ref={form.formRef} onSubmit={form.submit} style={{ maxWidth: 900, alignSelf: 'center', gap: 22 }}>
           <h1 style={{ fontSize: 24, letterSpacing: '.02em' }}>HỒ SƠ</h1>
           <div className="row" style={{ alignItems: 'flex-start', gap: 28 }}>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}><AvatarPick form={form} /><span className="badge ok b">NGƯỜI TÌM VIỆC</span></div>
@@ -41,7 +42,7 @@ export default function ProfilePage() {
           <div className="field"><label htmlFor="pe">Ghi rõ kinh nghiệm</label><textarea id="pe" rows={3} placeholder="Ví dụ: phục vụ quán cà phê 6 tháng" {...bind('experience')} /></div>
           <div className="field"><label htmlFor="pt">Lịch rảnh chi tiết <span className="hint">(hiện trên thẻ ứng viên)</span></label><input id="pt" type="text" placeholder="Ví dụ: Tối T2–T6, cả ngày Chủ nhật" maxLength={100} {...bind('availability_note')} /></div>
           <Notice msg={form.msg} />
-          <div className="form-actions"><Link className="btn btn-lg" href="/change-password" style={{ fontWeight: 700 }}>Đổi mật khẩu</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Lưu hồ sơ'}</button></div>
+          <div className={formActions}><Link className="btn btn-lg" href="/change-password" style={{ fontWeight: 700 }}>Đổi mật khẩu</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Lưu hồ sơ'}</button></div>
         </form>
       </main>
     </Page>

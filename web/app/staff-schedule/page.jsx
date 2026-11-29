@@ -1,5 +1,6 @@
 'use client';
 // Chủ quán: xem lịch làm của nhân viên, chỉnh lịch từng người, xóa nhân viên, ghi chú quy định
+import { panelLayout, pageStack } from '@/lib/layout-classes';
 import { useEffect, useRef, useState } from 'react';
 import Page from '@/components/Page';
 import ScheduleGrid from '@/components/ScheduleGrid';
@@ -132,7 +133,7 @@ export default function StaffSchedulePage() {
       {flash ? <p className={('msg ' + flash.kind).trim()} role="status">{flash.text}</p> : null}
       {!cells.length ? <Empty title="Vị trí này chưa có ca làm" sub="Thêm ca làm khi đăng tin để nhân viên đăng ký lịch." />
         : editing ? (
-          <section className="panel"><h2>Chỉnh lịch của {editing.name}</h2>
+          <section className={panelLayout}><h2>Chỉnh lịch của {editing.name}</h2>
             <p className="msg info">Bạn có thể chọn cả ca đã đủ người; ca đã qua không đổi được. Đang chọn <strong>{Object.keys(sel).length} ca · {selHours} giờ</strong>.</p>
             <ScheduleGrid cells={cells} sel={sel} edit force busy={busy} onToggle={toggle} />
             {emsg ? <p className={'msg ' + emsg.kind} role="status">{emsg.text}</p> : null}
@@ -143,12 +144,12 @@ export default function StaffSchedulePage() {
             </div>
           </section>
         ) : (
-          <section className="panel"><div className="row between"><h2 style={{ margin: 0 }}>Lịch đã đăng ký</h2><span className="badge">{booked} ca có người</span></div>
+          <section className={panelLayout}><div className="row between"><h2 style={{ margin: 0 }}>Lịch đã đăng ký</h2><span className="badge">{booked} ca có người</span></div>
             <p className="muted small">Lịch được cập nhật sau khi nhân viên lưu ca. Tên người đăng ký hiển thị ngay trong từng ca.</p>
             <ScheduleGrid cells={cells} />
           </section>
         )}
-      <section className="panel"><h2>Nhân viên ({staff.length})</h2>
+      <section className={panelLayout}><h2>Nhân viên ({staff.length})</h2>
         {staff.length ? (
           <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
             {staff.map((s) => {
@@ -171,7 +172,7 @@ export default function StaffSchedulePage() {
 
   return (
     <Page layout="employer" active="staff">
-      <main className="stack">
+      <main className={pageStack}>
         <h1 style={{ margin: 0, fontSize: 26 }}>Lịch làm của nhân viên</h1>
         <div className="row between">
           <div className="tabs pill" role="tablist">
@@ -187,7 +188,7 @@ export default function StaffSchedulePage() {
         </div>
         <div>{content}</div>
         {positions && positions.length > 0 && (
-          <section className="panel"><div className="field"><label htmlFor="rule">Ghi chú quy định cho nhân viên</label>
+          <section className={panelLayout}><div className="field"><label htmlFor="rule">Ghi chú quy định cho nhân viên</label>
             <textarea id="rule" rows={3} maxLength={500} placeholder="Ví dụ: Đăng ký ca cho tuần sau trước tối Chủ nhật." value={rule} onChange={(e) => setRule(e.target.value)} /></div>
             <div className="row" style={{ justifyContent: 'flex-end' }}>
               {rulemsg ? <p className={('msg ' + rulemsg.kind).trim()} role="status">{rulemsg.text}</p> : null}

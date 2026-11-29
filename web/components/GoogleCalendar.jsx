@@ -2,6 +2,7 @@
 // Khối "Google Calendar" trên trang đăng ký lịch: kết nối / ngắt kết nối, công tắc tự cập nhật, trạng thái bằng chữ.
 // Luồng OAuth dùng redirect (không popup). Token ở phía server, trình duyệt chỉ nhận trạng thái.
 // savedRef: trang gán .current = hàm gọi sau khi lưu lịch để theo dõi đồng bộ sát hơn trong vài giây.
+import { cardLayout } from '@/lib/layout-classes';
 import { useEffect, useRef, useState } from 'react';
 import { Auth } from '@/lib/auth';
 
@@ -90,7 +91,7 @@ export default function GoogleCalendar({ savedRef }) {
   else { label = 'Đã kết nối'; tone = 'ok'; }
 
   return (
-    <section className="card" id="google-calendar" aria-labelledby="google-calendar-title">
+    <section className={cardLayout} id="google-calendar" aria-labelledby="google-calendar-title">
       <div className="row between">
         <div className="row">
           <strong id="google-calendar-title">Google Calendar</strong>

@@ -1,4 +1,5 @@
 'use client';
+import { widePageStack, formCard, formActions } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import Page from '@/components/Page';
@@ -12,9 +13,9 @@ export default function SetupEmployerPage() {
 
   return (
     <Page layout="plain" require="employer">
-      <main className="stack-lg">
+      <main className={widePageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Trang chủ</Link> → <Link href="/register">Đăng ký</Link> → <span>Cập nhật hồ sơ nhà tuyển dụng</span></nav>
-        <form className="form-card" ref={form.formRef} onSubmit={form.submit} style={{ alignSelf: 'center', maxWidth: 720, gap: 20 }}>
+        <form className={formCard} ref={form.formRef} onSubmit={form.submit} style={{ alignSelf: 'center', maxWidth: 720, gap: 20 }}>
           <div><p className="eyebrow">Bước 2/2 · Nhà tuyển dụng</p><h1>Thông tin công ty / cửa hàng</h1><p className="lead">Ứng viên sẽ thấy thông tin này trên mọi tin tuyển dụng của bạn.</p></div>
           <div className="field"><label htmlFor="shop">Tên công ty / cửa hàng *</label><input id="shop" type="text" placeholder="Ví dụ: Quán cà phê Mộc" {...bind('name')} /></div>
           <fieldset><legend>Hình thức làm việc *</legend><Chips form={form} name="mode" options={[['offline', 'Offline'], ['online', 'Online'], ['both', 'Cả hai']]} /></fieldset>
@@ -30,7 +31,7 @@ export default function SetupEmployerPage() {
           <ShopPhotosField form={form} />
           <p className="msg info">Bạn có thể bỏ qua và điền sau ở <strong>Hồ sơ cửa hàng</strong> (bấm vào tên quán trên thanh đầu trang). Cần đủ tên, hình thức, lĩnh vực, địa chỉ, SĐT và ít nhất 1 ảnh nơi làm việc thì mới đăng được tin tuyển. Các thông tin này hiện ở mục &quot;4. Thông tin nhà tuyển dụng&quot; trên mọi tin bạn đăng.</p>
           <Notice msg={form.msg} />
-          <div className="form-actions"><Link className="btn btn-lg" href="/candidates" style={{ fontWeight: 700 }}>Bỏ qua</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Tiếp tục'}</button></div>
+          <div className={formActions}><Link className="btn btn-lg" href="/candidates" style={{ fontWeight: 700 }}>Bỏ qua</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Tiếp tục'}</button></div>
         </form>
       </main>
     </Page>
