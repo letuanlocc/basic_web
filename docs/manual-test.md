@@ -2,18 +2,21 @@
 
 ## Bằng chứng kiểm thử Playwright tự động
 
-**Ngày chạy:** 29/11/2026  
-**Môi trường:** Chrome/Chromium trên máy local, mock API tại `localhost:3199`, ứng dụng Next.js tại `localhost:3001`  
-**Lệnh:** `cd basic_web/web && npm run test:e2e -- --reporter=line`  
-**Kết quả:** **17/17 test đạt**
+**Ngày chạy:** 29/11/2026
+
+**Môi trường:** Chrome 158 trên Windows, Next.js production build và API giả lập trong `web/e2e/`. Ảnh dùng dữ liệu fixture.
+
+**Chạy lại:** `npm --prefix web run test:e2e` (cài Chromium Playwright trước nếu chưa có). Lượt ghi nhận dùng Chrome cài sẵn và hai máy chủ thử cục bộ ở cổng 31528/31527.
+
+**Kết quả:** **18/18 test đạt**
 
 | Nhóm test | Số test | Kết quả |
 |---|---:|---|
-| Lưu việc, ứng tuyển và lịch làm | 4 | Đạt |
+| Lưu việc, ứng tuyển và lịch làm | 5 | Đạt |
 | Xác thực và validation | 6 | Đạt |
 | Tìm kiếm, lọc và phân trang | 4 | Đạt |
 | Responsive 375px / 768px / 1280px | 3 | Đạt |
-| **Tổng cộng** | **17** | **Đạt** |
+| **Tổng cộng** | **18** | **Đạt** |
 
 Các luồng đã được Playwright kiểm tra:
 
@@ -26,11 +29,12 @@ Các luồng đã được Playwright kiểm tra:
 
 ### Screenshot bằng chứng responsive
 
-Ảnh dưới đây được Playwright tạo tự động trong thư mục `docs/e2e/` tại lần chạy 29/11/2026.
+Ảnh dưới đây được Playwright tạo từ mã giao diện và test tại commit [8bd669c](https://github.com/letuanlocc/basic_web/commit/8bd669c) của [issue #120](https://github.com/letuanlocc/basic_web/issues/120), sau khi font ổn định và tắt animation cho lúc chụp. Ảnh đăng ký chụp toàn trang để thấy ô nhập lại mật khẩu. Các ảnh còn lại chụp vùng hiển thị.
 
 | Trang | 375px | 768px | 1280px |
 |---|---|---|---|
 | Đăng nhập | [login-mobile-375.png](e2e/login-mobile-375.png) | [login-tablet-768.png](e2e/login-tablet-768.png) | [login-desktop-1280.png](e2e/login-desktop-1280.png) |
+| Đăng ký | [register-mobile-375.png](e2e/register-mobile-375.png) | [register-tablet-768.png](e2e/register-tablet-768.png) | [register-desktop-1280.png](e2e/register-desktop-1280.png) |
 | Danh sách việc | [jobs-mobile-375.png](e2e/jobs-mobile-375.png) | [jobs-tablet-768.png](e2e/jobs-tablet-768.png) | [jobs-desktop-1280.png](e2e/jobs-desktop-1280.png) |
 | Chi tiết việc | [job-detail-mobile-375.png](e2e/job-detail-mobile-375.png) | [job-detail-tablet-768.png](e2e/job-detail-tablet-768.png) | [job-detail-desktop-1280.png](e2e/job-detail-desktop-1280.png) |
 | Đăng ký lịch làm | [schedule-mobile-375.png](e2e/schedule-mobile-375.png) | [schedule-tablet-768.png](e2e/schedule-tablet-768.png) | [schedule-desktop-1280.png](e2e/schedule-desktop-1280.png) |
@@ -65,4 +69,4 @@ Kết quả dưới đây do Claude chạy thật (riêng ca 7, 8 và phần gi�
 - ~~Form đăng ký chỉ có một thông báo lỗi chung ở đầu form, chưa báo từng ô (ca 4).~~ Đã sửa trong issue #69 (lỗi đặt dưới từng ô); cần chạy lại ca 4 trên bản triển khai.
 - Cửa sổ trình duyệt điều khiển không đổi được viewport, nên responsive đo bằng Chrome headless (Puppeteer) trên các trang công khai.
 
-Ghi chú: test tự động hiện có (`npm test`) chỉ kiểm phía server; bảng này là bằng chứng cho phần giao diện.
+Ghi chú: `npm test` chạy test nghiệp vụ phía server. Bộ Playwright ở đầu tài liệu chạy riêng để kiểm tra giao diện Next.js.
