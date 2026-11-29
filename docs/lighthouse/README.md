@@ -1,5 +1,17 @@
 # Báo cáo Lighthouse các trang chính
 
+## Báo cáo nên dùng khi chấm bản Next.js
+
+| Trang | Desktop | Mobile |
+|---|---|---|
+| Chi tiết việc `/jobs/5` trên Vercel | [Đúng route](next-job-detail-desktop-2026-11-28.html) | [Đúng route](next-job-detail-mobile-2026-11-28.html) |
+| Tìm ứng viên `/candidates`, có phiên đăng nhập | [Desktop](next-candidates-desktop-2026-11-28.html) | [Mobile](next-candidates-mobile-2026-11-28.html) |
+| Lịch làm `/schedule`, có phiên đăng nhập | [Desktop](next-schedule-desktop-2026-11-28.html) | [Mobile](next-schedule-mobile-2026-11-28.html) |
+
+Báo cáo chi tiết việc [Desktop cũ](next-job-detail-desktop-2026-11-26.html) và [Mobile cũ](next-job-detail-mobile-2026-11-26.html) ngày 26/11 có URL cuối là `/login`. Xem thêm [bảng so sánh CLS trên production build cục bộ](#đối-chiếu-cls-desktop-trên-chi-tiết-việc-101).
+
+## Bản HTML (tham chiếu lịch sử)
+
 Đo ngày 25/11/2026 bằng Lighthouse CLI 12.8.2 (Chrome headless) trên bản triển khai https://basic-web-rho.vercel.app. Mỗi trang đo hai lần: desktop (`--preset=desktop`) và mobile (mặc định). Báo cáo đầy đủ là các file `*-2026-11-25.html` cùng thư mục (tải về rồi mở bằng trình duyệt).
 
 | Trang | Thiết bị | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS |
@@ -8,12 +20,12 @@
 | Trang chủ `/` | Mobile | 79 | 98 | 100 | 100 | 2,6 s | 3,2 s | 430 ms | 0 |
 | Danh sách việc `/jobs.html` | Desktop | 95 | 98 | 100 | 100 | 0,9 s | 1,0 s | 0 ms | 0,089 |
 | Danh sách việc `/jobs.html` | Mobile | 88 | 98 | 100 | 100 | 2,7 s | 3,1 s | 130 ms | 0 |
-| Chi tiết việc `/job-detail.html?id=14` | Desktop | 99 | 100 | 100 | 100 | 0,8 s | 0,8 s | 0 ms | 0,005 |
-| Chi tiết việc `/job-detail.html?id=14` | Mobile | 94 | 100 | 100 | 100 | 2,4 s | 2,4 s | 50 ms | 0 |
 | Giới thiệu `/overview.html` | Desktop | 98 | 100 | 100 | 100 | 0,9 s | 1,0 s | 0 ms | 0,001 |
 | Giới thiệu `/overview.html` | Mobile | 89 | 100 | 100 | 100 | 2,6 s | 3,2 s | 110 ms | 0 |
 | [Tìm ứng viên `/candidates.html`](candidates-desktop-2026-11-26.html) | Desktop | 100 | 98 | 96 | 100 | 0,4 s | 0,5 s | 30 ms | 0,014 |
 | [Lịch làm `/schedule.html`](schedule-desktop-2026-11-26.html) | Desktop | 100 | 100 | 96 | 100 | 0,3 s | 0,4 s | 30 ms | 0,019 |
+
+Cả hai báo cáo HTML cũ cho Chi tiết việc ngày 25/11 đều có URL cuối là `/login.html`. Xem [Desktop cũ](job-detail-desktop-2026-11-25.html) và [Mobile cũ](job-detail-mobile-2026-11-25.html) để đối chiếu lượt đo lịch sử.
 
 ## Nhận xét
 - Điểm Performance trên mobile thấp hơn desktop vì Lighthouse mô phỏng CPU chậm 4× và mạng 4G chậm. Trang chủ mobile thấp nhất (79) do TBT 430 ms.

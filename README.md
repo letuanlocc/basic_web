@@ -1,13 +1,13 @@
 # CaRảnh – nền tảng việc làm part-time
 
-VIDEO DEMO overview web:
-- **Video demo:** [Xem video demo tại đây](- **Video demo:** [Xem video demo tại đây]https://drive.google.com/file/d/1ZceXvuFwko0nbYToEqrXqQV1XSpz3w4W/view)
+- **Video demo** [Xem video CaRảnh trên Google Drive](https://drive.google.com/file/d/1ZceXvuFwko0nbYToEqrXqQV1XSpz3w4W/view)
 
 CaRảnh kết nối **chủ quán** (đăng tin tuyển, xếp ca) với **người tìm việc** (ứng tuyển, đăng ký ca làm, đồng bộ lịch sang Google Calendar).
 
 - **Triển khai (bản chính, Next.js):** https://basic-web-verson2.vercel.app
 - **API Express và bản HTML cũ:** https://basic-web-rho.vercel.app (bản Next chuyển tiếp mọi `/api/*` sang đây, nên project này phải luôn chạy)
 - **Mã nguồn:** https://github.com/letuanlocc/basic_web
+- **Bằng chứng trước khi nộp** [Wireframe](docs/wireframes.md) · [Kết quả test và ảnh responsive](docs/manual-test.md) · [Lighthouse](docs/lighthouse/README.md) · [Góp ý gửi](docs/feedback/given.md) · [Xử lý góp ý nhận được](docs/feedback/received.md)
 
 ## Mục lục
 1. [Cách chạy ứng dụng](#1-cách-chạy-ứng-dụng)
@@ -31,7 +31,7 @@ cp .env.example .env      # rồi điền giá trị thật (xem bảng dưới)
 npm run dev               # API Express + giao diện tĩnh cũ: http://localhost:3000
 ```
 
-**Giao diện Next.js** (nhánh `feature/nextjs`, thư mục [web/](web/)): chạy thêm ở terminal thứ hai, cần API ở cổng 3000 đang chạy.
+**Giao diện Next.js** (thư mục [web/](web/) trên `main`): chạy thêm ở terminal thứ hai, cần API ở cổng 3000 đang chạy.
 
 ```bash
 npm --prefix web install  # lần đầu
@@ -46,9 +46,9 @@ npm run build:web         # build production
 - Chạy test: `npm test`.
 
 ### Chuẩn bị cơ sở dữ liệu
-1. Tạo project trên [Supabase](https://supabase.com).
-2. Mở **SQL Editor** (role `postgres`) và chạy các script trong [supabase/](supabase/), thứ tự: các file trong `supabase/migrations/` theo tên (ngày), sau đó `save-schedule-exclusive.sql`, `manage-schedule.sql`, `schedule-conflicts.sql`.
-3. Sơ đồ bảng xem mục [4](#4-sơ-đồ-cơ-sở-dữ-liệu-erd).
+1. Chuẩn bị project Supabase đã có lược đồ lõi gồm bảng, view, hàm và RLS dùng bởi API. Repo có [ERD](docs/database-erd.md) và các migration bổ sung. Khi bắt đầu từ project trống, cần khôi phục lược đồ lõi từ bản export chỉ gồm schema của project nhóm trước.
+2. Đối chiếu [các script SQL](supabase/) với schema đang dùng. Với schema lõi chưa có thay đổi bổ sung, áp dụng các migration theo thứ tự ngày, sau đó `save-schedule-exclusive.sql`, `manage-schedule.sql` và `schedule-conflicts.sql`. Kiểm tra các dependency ở đầu từng file.
+3. Xem [phạm vi khôi phục](docs/database-erd.md#phạm-vi-khôi-phục).
 
 ### Dữ liệu mẫu (seeder)
 Script tạo dữ liệu demo nằm ở [scripts/seed-demo.js](scripts/seed-demo.js), hướng dẫn đầy đủ ở [docs/seed-data.md](docs/seed-data.md). Bộ mẫu gồm 6 tài khoản (2 người tìm việc, 4 chủ quán, email `...@caranh-demo.test`), 4 quán, 5 vị trí, 10 ca, đơn ứng tuyển, lời mời, tin đã lưu và một nhân viên có lịch. Mọi tên đều bắt đầu bằng `[DEMO]`.
@@ -99,7 +99,7 @@ Không bao giờ commit `.env` (đã nằm trong `.gitignore`).
 
 | Lớp | Công cụ |
 |---|---|
-| Giao diện | **Next.js 16 + React 19** (App Router, thư mục `web/`), và bản HTML/JavaScript thuần cũ trong `public/` (đang giữ song song). Cả hai dùng **Tailwind CSS 3** (class tiện ích cho bố cục) kết hợp CSS component tự viết theo design system (token trong `:root`) |
+| Giao diện | **Next.js 16 + React 19** (App Router, thư mục `web/`), và bản HTML/JavaScript thuần cũ trong `public/` (đang giữ song song). Cả hai dùng **Tailwind CSS 3**. Bản Next.js dùng utilities và lớp component dựng bằng `@apply` theo design system |
 | Backend | Node.js, Express, `helmet`, `cors`, `express-rate-limit`, `compression` |
 | Cơ sở dữ liệu | PostgreSQL trên Supabase (RLS, hàm RPC bằng PL/pgSQL), Supabase Auth |
 | Tích hợp | Google Calendar API (`googleapis`, OAuth 2.0 + PKCE) |
