@@ -12,6 +12,10 @@ Mọi giao diện mới phải giống prototype. Nếu không mở được lin
 - Mọi nút/form chưa có chức năng gắn `data-todo="Tên tính năng"` → bấm vào hiện hộp thoại "Tính năng chưa có sẵn".
 - Nối API: thay các khối `.empty` và `data-todo` bằng dữ liệu thật từ `/api/*`, không đổi class/markup còn lại.
 
+## Bản Next.js
+
+Bản nộp chính nằm trong `web/`. Dùng utility `tw-*` tại JSX và lớp component bằng `@apply` trong `web/app/tailwind.css`. Các quy ước ở phần `public/` bên dưới mô tả bản HTML cũ.
+
 ## Cấu trúc `public/`
 - `css/style.css`: toàn bộ style. Token ở `:root`; component dùng class (`.btn`, `.chip`, `.card`, `.panel`, `.form-card`, `.field`, `.tabs`, `.badge`, `.empty`, `.sect`, `.sched`…).
 - `js/main.js`: dựng header/thanh điều hướng dưới (mobile) và hộp thoại dùng chung.

@@ -1,5 +1,5 @@
 import { emptyPanel } from '@/lib/layout-classes';
-// Các mảnh giao diện nhỏ dùng lại ở nhiều trang (class lấy từ style.css).
+// Các mảnh giao diện nhỏ dùng lại ở nhiều trang (style component trong app/tailwind.css).
 export const Badge = ({ kind = '', children }) => <span className={('badge ' + kind).trim()}>{children}</span>;
 
 export function Empty({ title, sub }) {
