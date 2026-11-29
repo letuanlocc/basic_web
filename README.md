@@ -208,6 +208,8 @@ erDiagram
     employments ||--o{ calendar_events : ""
 ```
 
+**Mốc thiết kế và rà soát:** Biên bản tại [docs/meeting-notes.md](docs/meeting-notes.md) ghi lại việc nhóm chốt lược đồ trong buổi họp ngày 09/11/2026. Lược đồ đã được dùng trong quá trình triển khai và điều chỉnh cơ sở dữ liệu trước khi tài liệu ERD được bổ sung vào repository ở commit [`3be2ea4`](https://github.com/letuanlocc/basic_web/commit/3be2ea4) ngày 18/11/2026 (ví dụ, migration xử lý xung đột lịch được thêm ở commit [`0e3ed01`](https://github.com/letuanlocc/basic_web/commit/0e3ed01) ngày 17/11/2026). Nhóm không lập biên bản ngay tại buổi họp; nội dung buổi họp được ghi bổ sung ở commit [`1f21dc8`](https://github.com/letuanlocc/basic_web/commit/1f21dc8) ngày 26/11/2026. Vì vậy, ngày trong biên bản là ngày họp được nhóm ghi nhận, không phải ngày tạo tài liệu; lịch sử commit được nêu riêng để người đọc tự đối chiếu. Các commit triển khai chứng minh lược đồ đã được dùng trong công việc, nhưng không thay thế bằng chứng đương thời cho việc rà soát.
+
 ---
 
 ## 5. Tối ưu hiệu năng, theo dõi và ghi log
