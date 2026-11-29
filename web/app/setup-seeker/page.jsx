@@ -1,4 +1,5 @@
 'use client';
+import { widePageStack, formCard, formActions } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import Page from '@/components/Page';
@@ -15,9 +16,9 @@ export default function SetupSeekerPage() {
 
   return (
     <Page layout="plain" require="seeker">
-      <main className="stack-lg">
+      <main className={widePageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Trang chủ</Link> → <Link href="/register">Đăng ký</Link> → <span>Cập nhật hồ sơ</span></nav>
-        <form className="form-card" ref={form.formRef} onSubmit={form.submit} style={{ alignSelf: 'center', maxWidth: 820, gap: 24 }}>
+        <form className={formCard} ref={form.formRef} onSubmit={form.submit} style={{ alignSelf: 'center', maxWidth: 820, gap: 24 }}>
           <div><p className="eyebrow">Bước 2/2 · Người tìm việc</p><h1>Hoàn thiện hồ sơ của bạn</h1><p className="lead">Hồ sơ đầy đủ giúp nhà tuyển dụng tìm thấy bạn nhanh hơn. Bạn có thể bỏ qua và cập nhật sau.</p></div>
           <div className="row" style={{ alignItems: 'flex-start', gap: 28 }}>
             <AvatarPick form={form} />
@@ -36,7 +37,7 @@ export default function SetupSeekerPage() {
           <div className="field"><label htmlFor="note">Lịch rảnh chi tiết <span className="hint">(không bắt buộc, hiện trên thẻ ứng viên)</span></label><input id="note" type="text" placeholder="Ví dụ: Tối T2–T6, cả ngày Chủ nhật" maxLength={100} {...bind('availability_note')} /></div>
           <div className="field"><label htmlFor="lang">Trình độ ngoại ngữ</label><select id="lang" {...bind('language_level')}>{LANG_OPTIONS.map(([v, t]) => <option key={v} value={v}>{t}</option>)}</select></div>
           <Notice msg={form.msg} />
-          <div className="form-actions"><Link className="btn btn-lg" href="/jobs" style={{ fontWeight: 700 }}>Bỏ qua</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Tiếp tục'}</button></div>
+          <div className={formActions}><Link className="btn btn-lg" href="/jobs" style={{ fontWeight: 700 }}>Bỏ qua</Link><button type="submit" className="btn btn-primary btn-lg" disabled={form.busy}>{form.busy ? 'Đang lưu…' : 'Tiếp tục'}</button></div>
         </form>
       </main>
     </Page>

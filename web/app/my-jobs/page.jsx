@@ -1,4 +1,5 @@
 'use client';
+import { cardDescription, cardHeader, cardGrid, cardLayout, badgeRow, factGrid, pageStack, titleRow } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -11,7 +12,7 @@ const TABS = [['apps', 'Đã ứng tuyển'], ['invites', 'Lời mời'], ['save
 
 function PosHead({ p }) {
   return (
-    <div className="card-head"><span className="initial" aria-hidden="true">{((p.shop && p.shop.name) || '?').charAt(0).toUpperCase()}</span>
+    <div className={cardHeader}><span className="initial" aria-hidden="true">{((p.shop && p.shop.name) || '?').charAt(0).toUpperCase()}</span>
       <div className="grow"><h3><Link href={'/jobs/' + encodeURIComponent(p.id)}>{p.title}</Link></h3><p>{p.shop && p.shop.name}</p></div></div>
   );
 }
@@ -80,7 +81,7 @@ export default function MyJobsPage() {
     } else {
       body = (
         <>{note}
-          <div className="grid-cards">
+          <div className={cardGrid}>
             {rows.map((r) => {
               if (tab === 'apps') {
                 let st = STATUS[r.status] || ['', r.status];
@@ -88,20 +89,20 @@ export default function MyJobsPage() {
                 const ended = r.status === 'accepted' && data.active && data.active.indexOf(String(r.position.id)) < 0;
                 if (ended) st = ['', 'Đã nghỉ việc'];
                 return (
-                  <article className="card" key={r.id}><PosHead p={r.position} />
-                    <div className="badges"><Badge kind={st[0]}>{st[1]}</Badge>{r.source === 'invited' ? <Badge>Được mời</Badge> : null}</div>
-                    {r.reject_reason ? <p className="desc">{r.reject_reason}</p> : null}
-                    {ended ? <p className="desc">Bạn không còn trong danh sách nhân viên của vị trí này nên không thể đăng ký lịch làm.</p> : null}
-                    {r.status === 'pending' ? <button type="button" className="btn btn-danger push" disabled={busyId === 'withdraw' + r.id} onClick={() => act('withdraw', r.id)}>Hủy hồ sơ</button>
-                      : ended ? <button type="button" className="btn push" disabled={busyId === 'dismiss' + r.id} onClick={() => act('dismiss', r.id)}>Xóa khỏi danh sách</button>
-                        : r.status === 'accepted' ? <Link className="btn btn-primary push" href={'/schedule?position=' + encodeURIComponent(r.position.id)}>Chọn lịch làm</Link> : null}
+                  <article className={cardLayout} key={r.id}><PosHead p={r.position} />
+                    <div className={badgeRow}><Badge kind={st[0]}>{st[1]}</Badge>{r.source === 'invited' ? <Badge>Được mời</Badge> : null}</div>
+                    {r.reject_reason ? <p className={cardDescription}>{r.reject_reason}</p> : null}
+                    {ended ? <p className={cardDescription}>Bạn không còn trong danh sách nhân viên của vị trí này nên không thể đăng ký lịch làm.</p> : null}
+                    {r.status === 'pending' ? <button type="button" className="btn btn-danger tw-mt-auto" disabled={busyId === 'withdraw' + r.id} onClick={() => act('withdraw', r.id)}>Hủy hồ sơ</button>
+                      : ended ? <button type="button" className="btn tw-mt-auto" disabled={busyId === 'dismiss' + r.id} onClick={() => act('dismiss', r.id)}>Xóa khỏi danh sách</button>
+                        : r.status === 'accepted' ? <Link className="btn btn-primary tw-mt-auto" href={'/schedule?position=' + encodeURIComponent(r.position.id)}>Chọn lịch làm</Link> : null}
                   </article>
                 );
               }
               if (tab === 'invites') {
                 return (
-                  <article className="card" key={r.id}><PosHead p={r.position} />
-                    {r.message ? <p className="desc">“{r.message}”</p> : null}
+                  <article className={cardLayout} key={r.id}><PosHead p={r.position} />
+                    {r.message ? <p className={cardDescription}>“{r.message}”</p> : null}
                     <div className="row"><button type="button" className="btn" disabled={busyId === 'accept' + r.id} onClick={() => act('accept', r.id)}>Nhận lời mời ứng tuyển</button>
                       <button type="button" className="btn" disabled={busyId === 'decline' + r.id} onClick={() => act('decline', r.id)}>Từ chối</button></div>
                   </article>
@@ -109,9 +110,9 @@ export default function MyJobsPage() {
               }
               const p = r.position;
               return (
-                <article className="card" key={p.id}><PosHead p={p} />
-                  <dl className="facts"><dt>Lương</dt><dd className="b">{formatSalary(p)}</dd></dl>
-                  <button type="button" className="btn push" disabled={busyId === 'unsave' + p.id} onClick={() => act('unsave', p.id)}>Bỏ lưu</button>
+                <article className={cardLayout} key={p.id}><PosHead p={p} />
+                  <dl className={factGrid}><dt>Lương</dt><dd className="b">{formatSalary(p)}</dd></dl>
+                  <button type="button" className="btn tw-mt-auto" disabled={busyId === 'unsave' + p.id} onClick={() => act('unsave', p.id)}>Bỏ lưu</button>
                 </article>
               );
             })}
@@ -123,9 +124,9 @@ export default function MyJobsPage() {
 
   return (
     <Page layout="seeker" active="mine">
-      <main className="stack">
+      <main className={pageStack}>
         <nav className="crumbs" aria-label="Breadcrumb"><Link href="/jobs">Trang chủ</Link> → <span>Xem công việc</span></nav>
-        <div className="title-row"><h1>Công việc của tôi</h1></div>
+        <div className={titleRow}><h1>Công việc của tôi</h1></div>
         <div className="tabs" role="tablist">
           {TABS.map(([k, text]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{text} <span className="n">{data[k].length}</span></button>

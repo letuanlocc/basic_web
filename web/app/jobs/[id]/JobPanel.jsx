@@ -1,6 +1,7 @@
 'use client';
 // Phần tương tác của trang chi tiết việc: ứng tuyển, lưu việc, người liên hệ phỏng vấn.
 // Nội dung tin (children) đã được máy chủ đọc và dựng sẵn; ở đây chỉ tải trạng thái riêng của người đang xem.
+import { detailColumns, factGrid } from '@/lib/layout-classes';
 import { useCallback, useEffect, useState } from 'react';
 import { useDialog } from '@/components/Dialog';
 import { Badge, Notice } from '@/components/ui';
@@ -79,14 +80,14 @@ export default function JobPanel({ initial, children }) {
   }
 
   return (
-    <div className="tw-grid tw-grid-cols-[minmax(0,1fr)_340px] tw-items-start tw-gap-5 [@media(max-width:900px)]:tw-grid-cols-1">
+    <div className={detailColumns}>
       <div className="tw-flex tw-flex-col tw-gap-4">
         {children}
         {contact && <p className="msg info tw-m-0">Người liên hệ phỏng vấn: <strong>{contact.contact_name}</strong> · {contact.contact_phone}</p>}
       </div>
       <aside className="tw-flex tw-flex-col tw-gap-3.5 tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-p-5" aria-label="Ứng tuyển">
         <div className="tw-text-[22px] tw-font-bold">{formatSalary(p)}</div>
-        <dl className="facts"><dt>Hạn ứng tuyển</dt><dd>{dateVN(p.deadline)}</dd><dt>Đã nhận</dt><dd>{p.filled}/{p.headcount} người</dd></dl>
+        <dl className={factGrid}><dt>Hạn ứng tuyển</dt><dd>{dateVN(p.deadline)}</dd><dt>Đã nhận</dt><dd>{p.filled}/{p.headcount} người</dd></dl>
         <Notice msg={msg} />
         {action}
         <button type="button" className="btn" aria-pressed={isSaved} disabled={!me || busy === 'save'}

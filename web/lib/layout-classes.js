@@ -1,0 +1,21 @@
+// Shared Tailwind classes for layouts and components reused across Next.js routes.
+export const pageLayout = 'tw-min-h-screen tw-flex tw-flex-col [&>main]:tw-flex-1 [@media(max-width:720px)]:tw-pb-[84px]';
+export const pageStack = 'tw-mx-auto tw-flex tw-w-full tw-max-w-[1160px] tw-flex-col tw-gap-5 tw-px-5 tw-pt-7 tw-pb-12';
+export const widePageStack = 'tw-mx-auto tw-flex tw-w-full tw-max-w-[1200px] tw-flex-col tw-gap-7 tw-px-6 tw-pt-6 tw-pb-16';
+export const contentWrap = 'tw-mx-auto tw-max-w-[1160px] tw-px-5';
+export const wideContentWrap = 'tw-mx-auto tw-max-w-[1200px] tw-px-6';
+export const cardLayout = 'card tw-flex tw-flex-col tw-gap-3.5 tw-p-[18px]';
+export const cardHeader = 'tw-flex tw-items-start tw-gap-3 [&_h3]:tw-m-0 [&_h3]:tw-text-[16px] [&_h3]:tw-font-semibold [&_h3]:tw-leading-[1.35] [&_p]:tw-mx-0 [&_p]:tw-mb-0 [&_p]:tw-mt-0.5 [&_p]:tw-text-[14px] [&_p]:tw-text-ink-3 [&_.grow]:tw-min-w-0 [&_.grow]:tw-flex-1';
+export const cardDescription = 'tw-m-0 tw-border-0 tw-border-t tw-border-solid tw-border-line-3 tw-pt-3 tw-text-[14px] tw-leading-[1.55] tw-text-ink-2';
+export const cardGrid = 'tw-grid tw-gap-4 tw-grid-cols-[repeat(auto-fill,minmax(min(100%,340px),1fr))]';
+export const panelLayout = 'tw-flex tw-flex-col tw-gap-3.5 tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-p-5 [&_h2]:tw-m-0 [&_h2]:tw-text-[18px]';
+export const detailSection = 'tw-flex tw-flex-col tw-gap-4 tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-p-6 [&_h2]:tw-m-0 [&_h2]:tw-text-[20px] [&_h3]:tw-mx-0 [&_h3]:tw-mt-0 [&_h3]:tw-mb-1.5 [&_h3]:tw-text-[15px] [&_ul]:tw-m-0 [&_ul]:tw-flex [&_ul]:tw-flex-col [&_ul]:tw-gap-1 [&_ul]:tw-pl-5';
+export const factGrid = 'tw-m-0 tw-grid tw-grid-cols-[auto_1fr] tw-gap-y-2 tw-gap-x-3.5 tw-text-[14px] [&_dt]:tw-text-ink-3 [&_dd]:tw-m-0 [&_dd]:tw-font-medium [&_dd.b]:tw-font-bold';
+export const titleRow = 'tw-flex tw-flex-wrap tw-items-baseline tw-justify-between tw-gap-2 [&_h1]:tw-m-0 [&_h1]:tw-text-[24px] [&_h1]:tw-font-bold [&_h1]:tw-tracking-[-.01em]';
+export const detailColumns = 'tw-grid tw-grid-cols-[minmax(0,1fr)_340px] tw-items-start tw-gap-5 [@media(max-width:900px)]:tw-grid-cols-1';
+export const columnStack = 'tw-flex tw-flex-col tw-gap-4';
+export const formActions = 'tw-flex tw-flex-wrap tw-justify-end tw-gap-3 tw-border-0 tw-border-t tw-border-solid tw-border-line tw-pt-2';
+export const formCard = 'tw-m-0 tw-flex tw-w-full tw-flex-col tw-gap-[18px] tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-p-8 [@media(max-width:720px)]:tw-p-[22px] [&_h1]:tw-m-0 [&_h1]:tw-text-[28px] [&_h1]:tw-font-bold [&_.lead]:tw-mx-0 [&_.lead]:tw-mb-0 [&_.lead]:tw-mt-1.5 [&_.lead]:tw-text-ink-3';
+export const emptyPanel = 'tw-flex tw-flex-col tw-items-center tw-gap-2 tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white tw-px-5 tw-py-10 tw-text-center';
+export const badgeRow = 'tw-flex tw-flex-wrap tw-gap-1.5';
+export const postingPreview = 'tw-sticky tw-top-[140px] tw-flex tw-flex-col tw-gap-3 tw-rounded-lg tw-border tw-border-dashed tw-border-line-2 tw-bg-white tw-p-5 tw-text-[14px] [&_h3]:tw-mx-0 [&_h3]:tw-mt-0 [&_h3]:tw-mb-1 [&_h3]:tw-text-[14px] [&_ul]:tw-m-0 [&_ul]:tw-pl-[18px]';

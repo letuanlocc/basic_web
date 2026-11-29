@@ -1,5 +1,6 @@
 'use client';
 // Đăng tin tuyển / Sửa tin (/new-post?edit=<id>)
+import { factGrid, pageStack, detailSection, postingPreview } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -233,7 +234,7 @@ function NewPostForm() {
       title: editId ? 'Kiểm tra lại trước khi lưu' : 'Kiểm tra lại trước khi đăng',
       body: 'Ứng viên sẽ thấy các thông tin này đầu tiên. Hãy chắc chắn chúng đúng.',
       actions: (<>
-        <dl className="facts">{rows.map((r) => <span key={r[0]} style={{ display: 'contents' }}><dt>{r[0]}</dt><dd className="b">{r[1]}</dd></span>)}</dl>
+        <dl className={factGrid}>{rows.map((r) => <span key={r[0]} style={{ display: 'contents' }}><dt>{r[0]}</dt><dd className="b">{r[1]}</dd></span>)}</dl>
         {warn.length ? <p className="msg warn">Bạn đang đổi {warn.join(', ')} trong khi tin đã có {info.pending} hồ sơ chờ và {info.filled} người đã nhận. Họ sẽ thấy thông tin mới.</p> : null}
         <button type="button" className="btn btn-primary" style={{ marginTop: 4 }} onClick={() => { dlg.close(); send(d); }}>{editId ? 'Lưu thay đổi' : 'Đăng tin'}</button>
         <button type="button" className="btn" onClick={dlg.close}>Quay lại sửa</button>
@@ -275,7 +276,7 @@ function NewPostForm() {
   const num = (k, props) => <input id={'n_' + k} type="number" min="0" value={f[k]} onChange={(e) => set(k, e.target.value)} {...props} />;
 
   return (
-    <main className="stack">
+    <main className={pageStack}>
       <Link className="back" href="/positions">← Vị trí &amp; tuyển dụng</Link>
       <div><h1 className="tw-mx-0 tw-mt-0 tw-mb-1 tw-text-[26px]">{editId ? 'Sửa tin tuyển' : 'Đăng tin tuyển'}</h1>
         <p className="muted small tw-m-0">{editId
@@ -289,7 +290,7 @@ function NewPostForm() {
               (info.locked_shifts.length ? ' Ca và ngày đã có người đăng ký lịch không xóa hay đổi giờ được.' : '') }} role="status" />
           ) : null}
           {!editId && (
-            <div className="sect">
+            <div className={detailSection}>
               {templates && templates.length > 0 && (
                 <div className="field"><label htmlFor="n_tpl">Dùng tin cũ làm mẫu</label>
                   <select id="n_tpl" defaultValue="" onChange={(e) => loadTemplate(e.target.value)}>
@@ -301,7 +302,7 @@ function NewPostForm() {
               <button type="button" className="btn btn-sm tw-self-start" onClick={clearDraft}>Xóa bản nháp, nhập lại từ đầu</button>
             </div>
           )}
-          <fieldset className="sect"><legend className="sr-only">Tiêu đề tin</legend><h2>Tiêu đề tin</h2>
+          <fieldset className={detailSection}><legend className="sr-only">Tiêu đề tin</legend><h2>Tiêu đề tin</h2>
             <div className={FIELD_GRID}>
               <div className="field"><label htmlFor="n_title">Tên vị trí *</label><input id="n_title" type="text" placeholder="Ví dụ: Nhân viên thu ngân" value={f.title} onChange={(e) => set('title', e.target.value)} /></div>
               <div className="field"><label htmlFor="n_salary">Mức lương</label>
@@ -316,7 +317,7 @@ function NewPostForm() {
             <div className="row"><label className="small"><input type="checkbox" style={{ width: 'auto' }} checked={f.noexp} onChange={(e) => set('noexp', e.target.checked)} /> Không yêu cầu kinh nghiệm</label>
               <label className="small"><input type="checkbox" style={{ width: 'auto' }} checked={f.intern} onChange={(e) => set('intern', e.target.checked)} /> Nhận thực tập</label></div></fieldset>
 
-          <fieldset className="sect"><legend className="sr-only">1. Thông tin công việc</legend><h2>1. Thông tin công việc</h2>
+          <fieldset className={detailSection}><legend className="sr-only">1. Thông tin công việc</legend><h2>1. Thông tin công việc</h2>
             <div className="field"><span className="lab">Hình thức</span>
               <div className="chips" role="radiogroup">
                 {[['offline', 'Offline'], ['online', 'Online']].map(([v, text]) => <button key={v} type="button" role="radio" className="chip lg solid" aria-pressed={mode === v} aria-checked={mode === v} onClick={() => setMode(v)}>{text}</button>)}
@@ -344,13 +345,13 @@ function NewPostForm() {
               <button type="button" className="btn btn-sm tw-self-start" onClick={() => setShifts((l) => l.concat({ id: null, name: '', start: 12, end: 17 }))}>+ Thêm ca</button></div>
             <p className="tiny muted tw-m-0">Ảnh nơi làm việc lấy từ Hồ sơ cửa hàng – dùng chung cho mọi tin.</p></fieldset>
 
-          <fieldset className="sect"><legend className="sr-only">2. Mô tả công việc</legend><h2>2. Mô tả công việc</h2><p className="muted small tw-mx-0 tw-mb-0 -tw-mt-2">Mỗi dòng là một gạch đầu dòng ở trang chi tiết.</p>
+          <fieldset className={detailSection}><legend className="sr-only">2. Mô tả công việc</legend><h2>2. Mô tả công việc</h2><p className="muted small tw-mx-0 tw-mb-0 -tw-mt-2">Mỗi dòng là một gạch đầu dòng ở trang chi tiết.</p>
             <div className={FIELD_GRID}>
               <div className="field"><label htmlFor="n_tasks">Nhiệm vụ chính *</label><textarea id="n_tasks" rows={4} placeholder={'Phục vụ khách, nhận order\nDọn dẹp cuối ca'} value={f.tasks} onChange={(e) => set('tasks', e.target.value)} /></div>
               <div className="field"><label htmlFor="n_reqs">Yêu cầu ứng viên</label><textarea id="n_reqs" rows={4} placeholder={'Từ 18 tuổi\nGiao tiếp thân thiện'} value={f.reqs} onChange={(e) => set('reqs', e.target.value)} /></div>
               <div className="field"><label htmlFor="n_perks">Quyền lợi</label><textarea id="n_perks" rows={4} placeholder={'Lương theo giờ\nCó đào tạo'} value={f.perks} onChange={(e) => set('perks', e.target.value)} /></div></div></fieldset>
 
-          <fieldset className="sect"><legend className="sr-only">3. Lịch làm việc và yêu cầu thời gian</legend><h2>3. Lịch làm việc và yêu cầu thời gian</h2>
+          <fieldset className={detailSection}><legend className="sr-only">3. Lịch làm việc và yêu cầu thời gian</legend><h2>3. Lịch làm việc và yêu cầu thời gian</h2>
             <div className="tw-grid tw-grid-cols-[repeat(auto-fit,minmax(min(100%,160px),1fr))] tw-gap-4">
               <div className="field"><label htmlFor="n_open">Giờ mở cửa *</label><HourSelect id="n_open" blank value={f.open} onChange={(v) => set('open', v)} /></div>
               <div className="field"><label htmlFor="n_close">Giờ đóng cửa *</label><HourSelect id="n_close" blank value={f.close} onChange={(v) => set('close', v)} /></div>
@@ -364,7 +365,7 @@ function NewPostForm() {
               <div className="field"><label htmlFor="n_deadline">Hạn ứng tuyển *</label><input id="n_deadline" type="date" value={f.deadline} onChange={(e) => set('deadline', e.target.value)} /></div>
               <div className="field"><label htmlFor="n_start">Ngày bắt đầu làm *</label><input id="n_start" type="date" value={f.start} onChange={(e) => set('start', e.target.value)} /></div></div></fieldset>
 
-          <fieldset className="sect"><legend className="sr-only">4. Thông tin nhà tuyển dụng</legend><h2>4. Thông tin nhà tuyển dụng</h2>
+          <fieldset className={detailSection}><legend className="sr-only">4. Thông tin nhà tuyển dụng</legend><h2>4. Thông tin nhà tuyển dụng</h2>
             <p className="msg info tw-m-0">{!shop ? 'Đang tải…' : shopOk
               ? <>Đăng với tên <strong>{shop.name}</strong> · {shop.address} · {shop.phone} · <Link className="tiny" href="/shop">Sửa hồ sơ cửa hàng</Link></>
               : <>Hồ sơ cửa hàng chưa đủ thông tin (tên, địa chỉ, SĐT, lĩnh vực). <Link className="tiny" href="/shop">Điền hồ sơ cửa hàng</Link> trước khi đăng tin.</>}</p>
@@ -379,7 +380,7 @@ function NewPostForm() {
             <button type="submit" className="btn btn-primary btn-lg" disabled={busy || loadingEdit}>{busy ? 'Đang lưu…' : loadingEdit ? 'Đang tải…' : submitText}</button>
           </div>
         </form>
-        <aside className="preview" aria-label="Xem trước"><span className="tiny tw-font-bold tw-tracking-[.08em] tw-text-ink-3">XEM TRƯỚC · ứng viên sẽ thấy</span><div>{preview}</div></aside>
+        <aside className={postingPreview} aria-label="Xem trước"><span className="tiny tw-font-bold tw-tracking-[.08em] tw-text-ink-3">XEM TRƯỚC · ứng viên sẽ thấy</span><div>{preview}</div></aside>
       </div>
     </main>
   );

@@ -1,5 +1,6 @@
 'use client';
 // Hồ sơ ứng viên + mời ứng tuyển
+import { detailSection, cardHeader, badgeRow, detailColumns, columnStack, factGrid, panelLayout, pageStack } from '@/lib/layout-classes';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -11,7 +12,7 @@ import { LANG, SLOT, WORKMODE } from '@/lib/format';
 
 const GENDER = { male: 'Nam', female: 'Nữ', other: 'Khác' };
 const age = (c) => (c.birth_year ? new Date().getFullYear() - c.birth_year : null);
-const Text = ({ title, v }) => (v ? <section className="sect"><h2>{title}</h2><p style={{ margin: 0 }}>{v}</p></section> : null);
+const Text = ({ title, v }) => (v ? <section className={detailSection}><h2>{title}</h2><p style={{ margin: 0 }}>{v}</p></section> : null);
 
 function Invite({ c, positions }) {
   const [pos, setPos] = useState(positions[0] ? String(positions[0].id) : '');
@@ -61,13 +62,13 @@ export default function CandidateDetailPage() {
     const slots = (c.availability || []).map((a) => SLOT[a.slot] || a.slot);
     body = (
       <>
-        <div className="card-head"><Avatar c={c} size="xl" />
+        <div className={cardHeader}><Avatar c={c} size="xl" />
           <div className="grow"><h1 style={{ margin: 0, fontSize: 26 }}>{candidateName(c)}</h1>
-            <div className="badges"><Badge kind={c.has_experience ? 'ok' : ''}>{c.has_experience ? 'Có kinh nghiệm' : 'Chưa có kinh nghiệm'}</Badge><Badge>{WORKMODE[c.work_mode] || '—'}</Badge></div></div></div>
-        <div className="two-col">
-          <div className="stack-col" style={{ gap: 16 }}>
-            <section className="sect"><h2>Thông tin chung</h2>
-              <dl className="facts">
+            <div className={badgeRow}><Badge kind={c.has_experience ? 'ok' : ''}>{c.has_experience ? 'Có kinh nghiệm' : 'Chưa có kinh nghiệm'}</Badge><Badge>{WORKMODE[c.work_mode] || '—'}</Badge></div></div></div>
+        <div className={detailColumns}>
+          <div className={columnStack} style={{ gap: 16 }}>
+            <section className={detailSection}><h2>Thông tin chung</h2>
+              <dl className={factGrid}>
                 <dt>Tuổi</dt><dd>{age(c) ? age(c) + ' (sinh ' + c.birth_year + ')' : '—'}</dd>
                 <dt>Giới tính</dt><dd>{GENDER[c.gender] || '—'}</dd>
                 <dt>Khu vực</dt><dd>{c.area || '—'}</dd>
@@ -76,14 +77,14 @@ export default function CandidateDetailPage() {
               {c.availability_note ? <p style={{ margin: 0 }}>{c.availability_note}</p> : null}</section>
             <Text title="Kinh nghiệm" v={c.experience} /><Text title="Điểm mạnh" v={c.strengths} /><Text title="Điểm cần cải thiện" v={c.improvements} />
           </div>
-          <aside className="panel" aria-label="Mời ứng tuyển"><Invite c={c} positions={positions} /></aside>
+          <aside className={panelLayout} aria-label="Mời ứng tuyển"><Invite c={c} positions={positions} /></aside>
         </div>
       </>
     );
   }
   return (
     <Page layout="employer" active="candidates">
-      <main className="stack">
+      <main className={pageStack}>
         <Link className="back" href="/candidates">← Ứng viên tiềm năng</Link>
         <div>{body}</div>
       </main>

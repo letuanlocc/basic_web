@@ -17,6 +17,9 @@ function busyWith(c, busy) {
   });
   return hit.filter((b) => b.blocked || b.own)[0] || hit[0]; // báo bận ưu tiên hơn ca trùng
 }
+const rowLayout = 'tw-grid tw-grid-cols-[110px_repeat(var(--n,3),minmax(0,1fr))] [&>*]:tw-p-2.5';
+const cellLayout = 'tw-m-1.5 tw-flex tw-flex-col tw-gap-1 tw-text-left tw-text-[13px]';
+
 const busyText = (b) => (b.blocked !== undefined || b.own ? '' : b.shop_name + ' – ' + b.position_title + ' (' + b.shift_name + ' ' + hh(b.start_hour) + '–' + hh(b.end_hour) + ')');
 
 export default function ScheduleGrid({ cells, sel = {}, edit = false, force = false, busy = [], mode = 'shift', onToggle }) {
@@ -28,16 +31,16 @@ export default function ScheduleGrid({ cells, sel = {}, edit = false, force = fa
   shifts.sort((a, b) => a.start_hour - b.start_hour);
 
   return (
-    <div className="sched-wrap">
-      <div className="sched" style={{ '--n': shifts.length }}>
-        <div className="r"><span />
-          {shifts.map((s) => <span className="head" key={s.shift_id}><strong>{s.shift_name}</strong><small>{hh(s.start_hour)}–{hh(s.end_hour)}</small></span>)}
+    <div className="sched-wrap tw-overflow-x-auto tw-rounded-lg tw-border tw-border-solid tw-border-line tw-bg-white">
+      <div className="sched tw-flex tw-min-w-[720px] tw-flex-col" style={{ '--n': shifts.length }}>
+        <div className={`r ${rowLayout} tw-bg-surface`}><span />
+          {shifts.map((s) => <span className="tw-flex tw-flex-col tw-text-[14px]" key={s.shift_id}><strong>{s.shift_name}</strong><small className="tw-text-ink-3">{hh(s.start_hour)}–{hh(s.end_hour)}</small></span>)}
         </div>
         {Object.keys(rows).sort().map((wd) => {
           const first = rows[wd][shifts[0].shift_id] || rows[wd][Object.keys(rows[wd])[0]];
           return (
-            <div className="r" key={wd}>
-              <span className="day">{DAY_LONG[wd]}<small>{dm(first.work_date)}</small></span>
+            <div className={`r ${rowLayout} tw-border-0 tw-border-t tw-border-solid tw-border-line-3 [&>*]:tw-min-h-[72px]`} key={wd}>
+              <span className="tw-flex tw-flex-col tw-text-[14px] tw-font-semibold">{DAY_LONG[wd]}<small className="tw-font-normal tw-text-ink-3">{dm(first.work_date)}</small></span>
               {shifts.map((s) => {
                 const c = rows[wd][s.shift_id];
                 if (!c) return <span key={s.shift_id} />;
@@ -61,15 +64,15 @@ export default function ScheduleGrid({ cells, sel = {}, edit = false, force = fa
                 }
                 const inner = (
                   <>
-                    <span className="top"><span>{c.people}{c.max_per_shift != null ? '/' + c.max_per_shift : ''} người</span></span>
-                    {state ? <span className="ppl">{state}</span> : null}
-                    {other && busyText(other) ? <span className="ppl">{busyText(other)}</span> : null}
-                    {!edit && c.names.length ? <span className="ppl">{c.names.join(', ')}</span> : null}
+                    <span className="tw-flex tw-justify-between tw-font-semibold"><span>{c.people}{c.max_per_shift != null ? '/' + c.max_per_shift : ''} người</span></span>
+                    {state ? <span className="tw-text-[12px] tw-opacity-90">{state}</span> : null}
+                    {other && busyText(other) ? <span className="tw-text-[12px] tw-opacity-90">{busyText(other)}</span> : null}
+                    {!edit && c.names.length ? <span className="tw-text-[12px] tw-opacity-90">{c.names.join(', ')}</span> : null}
                   </>
                 );
-                if (!edit) return <div className={cls} key={s.shift_id}>{inner}</div>;
+                if (!edit) return <div className={`${cls} ${cellLayout}`} key={s.shift_id}>{inner}</div>;
                 return (
-                  <button type="button" className={cls} key={s.shift_id} aria-pressed={!!mine} disabled={!!dis} onClick={() => onToggle(key)}
+                  <button type="button" className={`${cls} ${cellLayout}`} key={s.shift_id} aria-pressed={!!mine} disabled={!!dis} onClick={() => onToggle(key)}
                     aria-label={s.shift_name + ', ' + DAY_LONG[wd] + ' ' + dm(c.work_date) + (state ? ', ' + state : '')}>{inner}</button>
                 );
               })}
