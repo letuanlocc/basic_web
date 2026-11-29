@@ -51,7 +51,7 @@ export default async function JobDetailPage({ params }) {
               {p.accepts_intern ? <Badge>Nhận thực tập</Badge> : null}
             </div>
             {p.summary ? <p className="tw-m-0">{p.summary}</p> : null}
-            <dl className="facts"><dt>Địa điểm</dt><dd>{p.address || '—'}</dd><dt>Cách làm việc</dt><dd>{p.work_form || '—'}</dd>
+            <dl className="facts"><dt>Địa điểm</dt><dd>{p.mode === 'online' ? 'Làm việc từ xa' : (p.address || '—')}</dd><dt>Cách làm việc</dt><dd>{p.work_form || '—'}</dd>
               <dt>Ngày bắt đầu</dt><dd>{dateVN(p.start_date)}</dd></dl></section>
           <section className="sect"><h2>Mô tả công việc</h2>
             <Items title="Nhiệm vụ chính" items={kinds('task')} /><Items title="Yêu cầu ứng viên" items={kinds('requirement')} /><Items title="Quyền lợi" items={kinds('perk')} /></section>

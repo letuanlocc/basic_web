@@ -86,7 +86,7 @@ export default function JobList({ variant, initial = null }) {
     ...ai.skills.map((t, i) => ['Kỹ năng', t, 'skills', i]),
     ...(ai.loc ? [['Khu vực', ai.loc, 'loc', 0]] : []),
   ];
-  const count = rows.length + (more ? '+' : '') + ' việc';
+  const count = loading ? 'Đang tải việc làm…' : rows.length + (more ? '+' : '') + ' việc';
 
   const filterBox = (
     <section className="panel tw-flex-row tw-flex-wrap tw-items-center tw-py-3.5 tw-px-4 tw-gap-y-2.5 tw-gap-x-4" aria-labelledby="flt">
@@ -110,6 +110,18 @@ export default function JobList({ variant, initial = null }) {
   const results = (
     <>
       <Notice msg={err ? { text: err } : null} />
+      {loading && rows.length === 0
+        ? <div className="grid-cards" role="status" aria-label="Đang tải việc làm">
+            {[0, 1, 2].map((item) => (
+              <div className="card job-skeleton" key={item} aria-hidden="true">
+                <span className="job-skeleton-line job-skeleton-title" />
+                <span className="job-skeleton-line job-skeleton-short" />
+                <span className="job-skeleton-line" />
+                <span className="job-skeleton-line job-skeleton-short" />
+              </div>
+            ))}
+          </div>
+        : null}
       <div className="grid-cards">
         {rows.map((p) => <JobCard key={p.id} p={p} />)}
       </div>

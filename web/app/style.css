@@ -124,6 +124,11 @@ a.card, article.card:hover { border-color: var(--primary-line); box-shadow: 0 10
 .facts dd.b { font-weight: 700; }
 .card .desc { margin: 0; padding-top: 12px; border-top: 1px solid var(--line-3); color: var(--text-2); font-size: 14px; line-height: 1.55; }
 .card .btn.push { margin-top: auto; }
+.job-skeleton { min-height: 220px; gap: 16px; pointer-events: none; }
+.job-skeleton-line { display: block; width: 100%; height: 12px; border-radius: 999px; background: var(--line-3); animation: crSkeleton 1.2s ease-in-out infinite alternate; }
+.job-skeleton-title { width: 70%; height: 18px; }
+.job-skeleton-short { width: 45%; }
+@keyframes crSkeleton { from { opacity: .55; } to { opacity: 1; } }
 .muted { color: var(--text-3); }
 .small { font-size: 14px; }
 .tiny { font-size: 13px; }
